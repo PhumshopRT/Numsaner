@@ -47,6 +47,23 @@
     return String(n).padStart(2, '0');
   }
 
+  function fitSlide() {
+    const inner = stage ? stage.querySelector('.slide-inner') : null;
+    if (!inner) return;
+    if ((window.innerWidth || 1280) <= 768) {
+      inner.style.transform = '';
+      return;
+    }
+    const availW = Math.max(320, (stage.clientWidth || window.innerWidth || 1280) - 24);
+    const availH = Math.max(240, (stage.clientHeight || window.innerHeight || 720) - 8);
+    inner.style.transform = 'none';
+    const naturalW = inner.scrollWidth || 1320;
+    const naturalH = inner.scrollHeight || 680;
+    const rawScale = Math.min(availW / naturalW, availH / naturalH, 1.08);
+    const scale = Number.isFinite(rawScale) ? Math.max(0.45, rawScale) : 1;
+    inner.style.transform = `scale(${scale.toFixed(4)})`;
+  }
+
   function renderSlide(index, direction = 'fade') {
     const previousSlide = slides[currentIndex];
     if (previousSlide && typeof previousSlide.unmount === 'function') {
@@ -105,6 +122,11 @@
     if (window.LabMotion) {
       window.LabMotion.animateCounters(inner);
       window.LabMotion.attachCardMotion(inner);
+    }
+
+    fitSlide();
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(fitSlide);
     }
 
     // Update URL hash & Overview highlight
@@ -351,7 +373,14 @@
   }, { passive: true });
 
   // Initialize
-  window.PresentationApp = { goTo, nextSlide, prevSlide, toggleOverview, toggleTheme, openChartZoom, closeChartZoom };
+  window.PresentationApp = { goTo, nextSlide, prevSlide, toggleOverview, toggleTheme, openChartZoom, closeChartZoom, fitSlide };
+  window.addEventListener('resize', fitSlide);
+  if (document.addEventListener) {
+    document.addEventListener('fullscreenchange', () => setTimeout(fitSlide, 60));
+  }
+  if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+    document.fonts.ready.then(fitSlide);
+  }
   if (window.LabMotion) window.LabMotion.initCanvas();
   const savedTheme = localStorage.getItem('rt_pres_theme') || 'dark';
   applyTheme(savedTheme);

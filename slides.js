@@ -1199,12 +1199,10 @@
       render() {
         return `
           ${header('Team D · Quantum Noise Graphs', 'D1 Visual Analysis: N vs Noise, mAs vs %Noise &amp; mAs vs SNR', 'ขยายเต็มตาทั้ง 3 กราฟ — คลิกปุ่ม Zoom มุมขวาบนของแต่ละกราฟเพื่อขยายใหญ่สุดได้', 'PDF Page 15')}
-          <div class="grid-2 reveal" style="--d:1;margin-bottom:12px;">
+          <div class="grid-3 reveal" style="--d:1">
             <div class="card"><div class="chart-box" id="chart-d1-abs"></div></div>
             <div class="card"><div class="chart-box" id="chart-d1-rel"></div></div>
-          </div>
-          <div class="card reveal" style="--d:2">
-            <div class="chart-box" id="chart-d1-snr"></div>
+            <div class="card"><div class="chart-box" id="chart-d1-snr"></div></div>
           </div>
         `;
       },
@@ -1212,17 +1210,17 @@
         const rows = D.teamD.d1Quantum;
         C.renderLineChart(root.querySelector('#chart-d1-abs'), {
           title: 'N vs Absolute Noise (σN = √N)', xLabel: 'N (Number of photons)', yLabel: 'Absolute noise',
-          width: 580, height: 235, showLegend: false, xMin: 0, xMax: 6600, yMin: 0, yMax: 88,
+          width: 440, height: 300, showLegend: false, xMin: 0, xMax: 6600, yMin: 0, yMax: 88,
           series: [{ name: 'σN = √N', color: '#38bdf8', points: rows.map(r => ({ x: r.n, y: r.absNoise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-d1-rel'), {
           title: 'mAs vs Relative Noise (%)', xLabel: 'mAs', yLabel: 'Relative noise (%)',
-          width: 580, height: 235, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 11,
+          width: 440, height: 300, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 11,
           series: [{ name: '%Noise', color: '#f59e0b', points: rows.map(r => ({ x: r.mas, y: r.relNoise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-d1-snr'), {
           title: 'mAs vs SNR (√N)', xLabel: 'mAs', yLabel: 'SNR',
-          width: 1100, height: 220, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 88,
+          width: 440, height: 300, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 88,
           series: [{ name: 'SNR', color: '#34d399', points: rows.map(r => ({ x: r.mas, y: r.snr })) }]
         });
       }
@@ -1555,23 +1553,23 @@
       mount(root) {
         const rows = D.partE.case2Protocols;
         C.renderLineChart(root.querySelector('#chart-e2-noise'), {
-          title: 'mAs vs Noise (%)', xLabel: 'mAs', yLabel: 'Noise (%)', width: 580, height: 225, showLegend: false,
+          title: 'mAs vs Noise (%)', xLabel: 'mAs', yLabel: 'Noise (%)', width: 580, height: 210, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 22,
           series: [{ name: 'Noise (%)', color: '#f59e0b', points: rows.map(r => ({ x: r.mas, y: r.noise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-snr'), {
-          title: 'mAs vs SNR', xLabel: 'mAs', yLabel: 'SNR', width: 580, height: 225, showLegend: false,
+          title: 'mAs vs SNR', xLabel: 'mAs', yLabel: 'SNR', width: 580, height: 210, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 22,
           series: [{ name: 'SNR', color: '#34d399', points: rows.map(r => ({ x: r.mas, y: r.snr })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-cnr'), {
-          title: 'Relative Dose vs CNR (Optimal: P4 @ Dose 4)', xLabel: 'Relative dose', yLabel: 'CNR', width: 580, height: 225, showLegend: false,
+          title: 'Relative Dose vs CNR (Optimal: P4 @ Dose 4)', xLabel: 'Relative dose', yLabel: 'CNR', width: 580, height: 210, showLegend: false,
           xMin: 0, xMax: 8.5, yMin: 0, yMax: 4.5,
           hLine: { y: 2.5, label: 'Min CNR = 2.5', color: '#fb7185' },
           series: [{ name: 'CNR', color: '#60a5fa', highlightIndex: 3, points: rows.map(r => ({ x: r.relDose, y: r.cnr })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-fom'), {
-          title: 'mAs vs FOM (Constant = 2)', xLabel: 'mAs', yLabel: 'FOM', width: 580, height: 225, showLegend: false,
+          title: 'mAs vs FOM (Constant = 2)', xLabel: 'mAs', yLabel: 'FOM', width: 580, height: 210, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 4, smooth: false,
           series: [{ name: 'FOM = 2', color: '#a78bfa', points: rows.map(r => ({ x: r.mas, y: r.fom })) }]
         });
@@ -1579,96 +1577,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 21: Part F-H | Interactive Concept Map (Page 21)
+       SLIDE 21: Group Conclusion & Clinical Applications (Page 22)
        ---------------------------------------------------------------------- */
     {
       id: 21,
-      section: 'synthesis',
-      sectionLabel: 'Concept Map',
-      accent: 'pearl',
-      title: 'Part F–H | Concept Map: Radiographic Image Pipeline',
-      render() {
-        return `
-          ${header('Part F–H · Synthesis & Assessment', 'Concept Map: จากคุณสมบัติวัสดุสู่ Dose Optimization', 'คลิกที่แต่ละ Node หรือกดปุ่ม Step-by-Step เพื่อไล่ความสัมพันธ์ทั้ง 8 ขั้นตอน', 'PDF Page 21')}
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;" class="reveal" style="--d:1">
-            <div style="font-size:0.82rem;color:var(--text-muted)">
-              01 Material → 02 Interaction → 03 Attenuation → 04 Remnant → 05 Film / 06 Statistics → 07 Image Quality → 08 Dose Optimization
-            </div>
-            <div style="display:flex;gap:8px;">
-              <button id="cm-auto-btn" type="button" class="seg-btn">▶ Auto-Play Flow</button>
-              <button id="cm-step-btn" type="button" class="seg-btn active">Step Spotlight (01 → 08)</button>
-            </div>
-          </div>
-
-          <div class="concept-grid reveal" style="--d:2" id="cm-grid">
-            ${D.synthesis.conceptNodes.map((n, idx) => `
-              <div class="concept-node ${idx === 0 ? 'active-step' : ''}" data-cm-idx="${idx}">
-                <div class="concept-num">${n.num} · STAGE</div>
-                <div class="concept-title">${n.title}</div>
-                <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">${n.th}</div>
-                <div style="font-size:0.71rem;color:var(--text-muted);margin-top:2px;">${n.sub}</div>
-                <div class="concept-eq">${n.eq}</div>
-              </div>
-            `).join('')}
-          </div>
-
-          <div class="card card-accent reveal" style="--d:3;margin-top:12px;" id="cm-detail-card">
-            <div class="card-title"><span id="cm-detail-title">01 | Material Properties — คุณสมบัติของวัสดุ</span><span class="badge">Active Stage</span></div>
-            <p id="cm-detail-body" style="margin:0;font-size:0.88rem;line-height:1.6;color:var(--text-secondary)">${D.synthesis.conceptNodes[0].detail}</p>
-          </div>
-        `;
-      },
-      mount(root) {
-        const nodes = root.querySelectorAll('.concept-node');
-        const titleEl = root.querySelector('#cm-detail-title');
-        const bodyEl = root.querySelector('#cm-detail-body');
-        const stepBtn = root.querySelector('#cm-step-btn');
-        const autoBtn = root.querySelector('#cm-auto-btn');
-        let current = 0;
-        let autoTimer = null;
-
-        const select = idx => {
-          current = idx % D.synthesis.conceptNodes.length;
-          nodes.forEach((n, i) => n.classList.toggle('active-step', i === current));
-          const data = D.synthesis.conceptNodes[current];
-          titleEl.textContent = `${data.num} | ${data.title} — ${data.th}`;
-          bodyEl.textContent = data.detail;
-        };
-
-        const stopAuto = () => {
-          if (autoTimer) {
-            clearInterval(autoTimer);
-            autoTimer = null;
-          }
-          autoBtn.classList.remove('active');
-          autoBtn.textContent = '▶ Auto-Play Flow';
-        };
-
-        autoBtn.addEventListener('click', () => {
-          if (autoTimer) {
-            stopAuto();
-          } else {
-            autoBtn.classList.add('active');
-            autoBtn.textContent = '⏸ Pause Flow';
-            autoTimer = setInterval(() => select(current + 1), 1600);
-          }
-        });
-
-        nodes.forEach(n => n.addEventListener('click', () => { stopAuto(); select(Number(n.dataset.cmIdx)); }));
-        stepBtn.addEventListener('click', () => { stopAuto(); select(current + 1); });
-
-        this._stopAuto = stopAuto;
-      },
-      unmount() {
-        if (this._stopAuto) this._stopAuto();
-      }
-    },
-
-    /* ----------------------------------------------------------------------
-       SLIDE 22: Group Conclusion & Clinical Applications (Page 22)
-       ---------------------------------------------------------------------- */
-    {
-      id: 22,
       section: 'synthesis',
       sectionLabel: 'Conclusion',
       accent: 'pearl',
@@ -1677,54 +1589,56 @@
         const c = D.synthesis.conclusion;
         return `
           ${header('Part F–H · Group Summary', 'Group Conclusion: สรุปผลการทดลองและการประยุกต์ทางคลินิก', 'สังเคราะห์องค์ความรู้ทั้ง 4 ทีมและ Part E ครบทั้ง 4 หัวข้อตามใบงาน', 'PDF Page 22')}
-          <div class="grid-2" style="margin-bottom:10px;">
-            <div class="card reveal" style="--d:1">
-              <div class="card-title"><span>1. วัตถุประสงค์ของการศึกษา</span><span class="badge">Objective</span></div>
-              <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-secondary)">${c.objective}</p>
-            </div>
-            <div class="card reveal" style="--d:2">
-              <div class="card-title"><span>3. การอภิปรายและวิเคราะห์ผล</span><span class="badge">Synthesis</span></div>
-              <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-secondary)">${c.discussion}</p>
-            </div>
-          </div>
-
-          <div class="card reveal" style="--d:2;margin-bottom:10px;">
-            <div class="card-title"><span>2. สรุปผลการทดลองที่สำคัญ (A–E)</span><span class="badge">Key Results</span></div>
-            <div class="grid-3">
-              ${c.keyResults.map(kr => `
-                <div class="qa-card">
-                  <div class="qa-q">${kr.title}</div>
-                  <div class="qa-a" style="font-size:0.76rem;">${kr.body}</div>
+          <div class="grid-2" style="align-items:stretch;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="card reveal" style="--d:1">
+                <div class="card-title"><span>1. วัตถุประสงค์ของการศึกษา</span><span class="badge">Objective</span></div>
+                <p style="margin:0;font-size:0.82rem;line-height:1.58;color:var(--text-secondary)">${c.objective}</p>
+              </div>
+              <div class="card reveal" style="--d:2;flex:1;">
+                <div class="card-title"><span>2. สรุปผลการทดลองที่สำคัญ (A–E)</span><span class="badge">Key Results</span></div>
+                <div class="qa-list">
+                  ${c.keyResults.map(kr => `
+                    <div class="qa-card">
+                      <div class="qa-q">${kr.title}</div>
+                      <div class="qa-a" style="font-size:0.78rem;">${kr.body}</div>
+                    </div>
+                  `).join('')}
                 </div>
-              `).join('')}
+              </div>
             </div>
-          </div>
 
-          <div class="card reveal" style="--d:3;margin-bottom:10px;">
-            <div class="card-title"><span>4. การประยุกต์ใช้ทางรังสีเทคนิค (Clinical Parameter Control)</span><span class="badge badge-green">ALARA</span></div>
-            <div class="grid-4">
-              ${c.clinicalApps.map(a => `
-                <div class="qa-card">
-                  <div class="qa-q">${a.param}</div>
-                  <div class="qa-a" style="font-size:0.76rem;">${a.role}</div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="card reveal" style="--d:2">
+                <div class="card-title"><span>3. การอภิปรายและวิเคราะห์ผล</span><span class="badge">Synthesis</span></div>
+                <p style="margin:0;font-size:0.82rem;line-height:1.58;color:var(--text-secondary)">${c.discussion}</p>
+              </div>
+              <div class="card reveal" style="--d:3">
+                <div class="card-title"><span>4. การประยุกต์ใช้ทางรังสีเทคนิค (Clinical Control)</span><span class="badge badge-green">ALARA</span></div>
+                <div class="grid-2" style="gap:8px;">
+                  ${c.clinicalApps.map(a => `
+                    <div class="qa-card" style="padding:8px 10px;">
+                      <div class="qa-q" style="font-size:0.8rem;">${a.param}</div>
+                      <div class="qa-a" style="font-size:0.75rem;">${a.role}</div>
+                    </div>
+                  `).join('')}
                 </div>
-              `).join('')}
+              </div>
+              <div class="card card-accent reveal" style="--d:4;flex:1;">
+                <div class="card-title"><span>บทสรุปสำคัญของกลุ่ม</span><span class="badge">Take-Home Message</span></div>
+                <p style="margin:0;font-size:0.82rem;line-height:1.58;color:var(--text-primary)">${c.finalTakeaway}</p>
+              </div>
             </div>
-          </div>
-
-          <div class="card card-accent reveal" style="--d:4">
-            <div class="card-title"><span>บทสรุปสำคัญของกลุ่ม</span><span class="badge">Take-Home Message</span></div>
-            <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-primary)">${c.finalTakeaway}</p>
           </div>
         `;
       }
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 23: Presentation Plan, Checklist & Rubric (Page 23)
+       SLIDE 22: Presentation Plan, Checklist & Rubric (Page 23)
        ---------------------------------------------------------------------- */
     {
-      id: 23,
+      id: 22,
       section: 'synthesis',
       sectionLabel: 'Assessment',
       accent: 'pearl',
@@ -1785,10 +1699,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 24: Formula Sheet | Quick Reference (Page 24)
+       SLIDE 23: Formula Sheet | Quick Reference (Page 24)
        ---------------------------------------------------------------------- */
     {
-      id: 24,
+      id: 23,
       section: 'synthesis',
       sectionLabel: 'Formulas',
       accent: 'pearl',
@@ -1796,7 +1710,7 @@
       render() {
         return `
           ${header('Reference · Page 24', 'Formula Sheet | Quick Reference (23 Equations)', 'รวมสมการทั้งหมดที่ใช้ในใบงานกลุ่ม แยกหมวดหมู่พร้อมตัวกรอง', 'PDF Page 24')}
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;" class="reveal" style="--d:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;" class="reveal" style="--d:1">
             <div class="seg-buttons" id="f-cat-btns">
               <button type="button" class="seg-btn active" data-cat="all">All (23)</button>
               <button type="button" class="seg-btn" data-cat="attenuation">Attenuation &amp; HVL</button>
@@ -1808,9 +1722,9 @@
             <span style="font-size:0.76rem;color:var(--text-muted)">Course ref: Lecture 1 — X-ray film, slides 9–29, 36–39, 48 onward</span>
           </div>
 
-          <div class="grid-3 reveal" style="--d:2" id="f-cards-grid"></div>
+          <div class="grid-4 reveal" style="--d:2;gap:10px;" id="f-cards-grid"></div>
 
-          <div class="card reveal" style="--d:3;margin-top:12px;">
+          <div class="card reveal" style="--d:3;margin-top:10px;padding:10px 14px;">
             <p style="margin:0;font-size:0.78rem;color:var(--text-muted)">
               <strong>หมายเหตุ:</strong> Z<sub>eff</sub> เป็นค่าประมาณ; attenuation/HVL ใช้แบบจำลองพลังงานเดียว; SNR/CNR จาก ROI เป็นส่วนต่อยอดสู่ภาพดิจิทัล ข้อมูลทั้งหมดเป็นข้อมูลจำลอง
             </p>
@@ -1824,11 +1738,14 @@
         const renderList = cat => {
           const items = cat === 'all' ? D.synthesis.formulas : D.synthesis.formulas.filter(f => f.cat === cat);
           grid.innerHTML = items.map(f => `
-            <div class="card" style="padding:10px 13px;">
-              <div style="font-size:0.76rem;color:var(--text-muted);font-weight:600;margin-bottom:4px;">${f.name}</div>
-              <div style="font-family:var(--font-mono);font-size:0.84rem;font-weight:700;color:var(--accent);">${f.eq}</div>
+            <div class="card" style="padding:8px 11px;">
+              <div style="font-size:0.72rem;color:var(--text-muted);font-weight:600;margin-bottom:3px;">${f.name}</div>
+              <div style="font-family:var(--font-mono);font-size:0.8rem;font-weight:700;color:var(--accent);">${f.eq}</div>
             </div>
           `).join('');
+          if (window.PresentationApp && typeof window.PresentationApp.fitSlide === 'function') {
+            window.PresentationApp.fitSlide();
+          }
         };
 
         renderList('all');
