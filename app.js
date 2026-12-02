@@ -50,18 +50,7 @@
   function fitSlide() {
     const inner = stage ? stage.querySelector('.slide-inner') : null;
     if (!inner) return;
-    if ((window.innerWidth || 1280) <= 768) {
-      inner.style.transform = '';
-      return;
-    }
-    const availW = Math.max(320, (stage.clientWidth || window.innerWidth || 1280) - 24);
-    const availH = Math.max(240, (stage.clientHeight || window.innerHeight || 720) - 8);
-    inner.style.transform = 'none';
-    const naturalW = inner.scrollWidth || 1320;
-    const naturalH = inner.scrollHeight || 680;
-    const rawScale = Math.min(availW / naturalW, availH / naturalH, 1.08);
-    const scale = Number.isFinite(rawScale) ? Math.max(0.45, rawScale) : 1;
-    inner.style.transform = `scale(${scale.toFixed(4)})`;
+    inner.style.transform = '';
   }
 
   function renderSlide(index, direction = 'fade') {
