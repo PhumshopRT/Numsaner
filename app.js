@@ -298,6 +298,14 @@
   overviewBackdrop.addEventListener('click', closeOverview);
   if (chartZoomClose) chartZoomClose.addEventListener('click', closeChartZoom);
   if (chartZoomBackdrop) chartZoomBackdrop.addEventListener('click', closeChartZoom);
+  if (chartZoomModal) {
+    chartZoomModal.addEventListener('contextmenu', e => {
+      if (chartZoomModal.classList.contains('open')) {
+        e.preventDefault();
+        closeChartZoom();
+      }
+    });
+  }
   btnTheme.addEventListener('click', toggleTheme);
   btnFullscreen.addEventListener('click', toggleFullscreen);
   timerToggle.addEventListener('click', toggleTimer);
