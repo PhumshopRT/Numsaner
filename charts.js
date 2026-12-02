@@ -66,17 +66,19 @@
 
   function attachZoomBtn(container, title, svg, leg) {
     if (!container || typeof document === 'undefined' || !document.createElement) return;
+    const triggerZoom = e => {
+      if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+      if (window.PresentationApp && typeof window.PresentationApp.openChartZoom === 'function') {
+        window.PresentationApp.openChartZoom(title || 'Chart', svg, leg);
+      }
+    };
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'chart-zoom-btn';
     btn.title = 'ขยายกราฟเต็มจอ';
     btn.innerHTML = '🔍 Zoom';
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      if (window.PresentationApp && typeof window.PresentationApp.openChartZoom === 'function') {
-        window.PresentationApp.openChartZoom(title || 'Chart', svg, leg);
-      }
-    });
+    btn.addEventListener('click', triggerZoom);
+    container.onclick = triggerZoom;
     container.appendChild(btn);
   }
 
