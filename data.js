@@ -21,8 +21,8 @@ window.LAB_DATA = {
   teams: [
     { id: 'A', topic: 'Interaction & attenuation', members: '3–4', accent: 'cyan', slide: 3 },
     { id: 'B', topic: 'Subject contrast', members: '3–4', accent: 'amber', slide: 8 },
-    { id: 'C', topic: 'Film response & sensitometry', members: '3–4', accent: 'violet', slide: 12 },
-    { id: 'D', topic: 'Noise, SNR & CNR', members: '3–4', accent: 'emerald', slide: 15 }
+    { id: 'C', topic: 'Film response & sensitometry', members: '3–4', accent: 'violet', slide: 10 },
+    { id: 'D', topic: 'Noise, SNR & CNR', members: '3–4', accent: 'emerald', slide: 13 }
   ],
 
   timeline: [

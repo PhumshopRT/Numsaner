@@ -95,9 +95,9 @@
       <button type="button" class="jump-pill" data-slide="1" data-section="overview">Overview</button>
       <button type="button" class="jump-pill" data-slide="3" data-section="team-a">Team A</button>
       <button type="button" class="jump-pill" data-slide="8" data-section="team-b">Team B</button>
-      <button type="button" class="jump-pill" data-slide="12" data-section="team-c">Team C</button>
-      <button type="button" class="jump-pill" data-slide="15" data-section="team-d">Team D</button>
-      <button type="button" class="jump-pill" data-slide="18" data-section="part-e">Part E</button>
+      <button type="button" class="jump-pill" data-slide="10" data-section="team-c">Team C</button>
+      <button type="button" class="jump-pill" data-slide="13" data-section="team-d">Team D</button>
+      <button type="button" class="jump-pill" data-slide="17" data-section="part-e">Part E</button>
       <button type="button" class="jump-pill" data-slide="21" data-section="synthesis">Synthesis</button>
     </div>
   </nav>
@@ -114,6 +114,21 @@
         <button id="overview-close" class="hud-btn" type="button">Close <kbd>Esc</kbd></button>
       </div>
       <div id="overview-grid" class="overview-grid"></div>
+    </div>
+  </div>
+
+  <!-- Chart Zoom Modal -->
+  <div id="chart-zoom-modal" class="overview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Enlarged Chart View">
+    <div class="overview-backdrop" id="chart-zoom-backdrop"></div>
+    <div class="chart-zoom-panel">
+      <div class="overview-header">
+        <div>
+          <h2 id="chart-zoom-title">Chart View</h2>
+          <p>กด <kbd>Esc</kbd> หรือคลิก Close เพื่อกลับสู่หน้าสไลด์</p>
+        </div>
+        <button id="chart-zoom-close" class="hud-btn" type="button">Close <kbd>Esc</kbd></button>
+      </div>
+      <div id="chart-zoom-body" class="chart-zoom-body"></div>
     </div>
   </div>
 

@@ -24,6 +24,12 @@
   const btnOverviewClose = document.getElementById('overview-close');
   const overviewBackdrop = document.getElementById('overview-backdrop');
 
+  const chartZoomModal = document.getElementById('chart-zoom-modal');
+  const chartZoomTitle = document.getElementById('chart-zoom-title');
+  const chartZoomBody = document.getElementById('chart-zoom-body');
+  const chartZoomClose = document.getElementById('chart-zoom-close');
+  const chartZoomBackdrop = document.getElementById('chart-zoom-backdrop');
+
   const btnTheme = document.getElementById('btn-theme');
   const themeLabel = document.getElementById('theme-label');
   const btnFullscreen = document.getElementById('btn-fullscreen');
@@ -166,6 +172,32 @@
     else openOverview();
   }
 
+  /* Chart Zoom Modal */
+  function openChartZoom(title, svgEl, legendEl) {
+    if (!chartZoomModal || !chartZoomBody) return;
+    chartZoomTitle.textContent = title || 'Enlarged Chart';
+    chartZoomBody.innerHTML = '';
+    if (svgEl && typeof svgEl.cloneNode === 'function') {
+      const clonedSvg = svgEl.cloneNode(true);
+      clonedSvg.querySelectorAll('.chart-line-path').forEach(p => {
+        p.style.transition = 'none';
+        p.style.strokeDashoffset = '0';
+      });
+      chartZoomBody.appendChild(clonedSvg);
+    }
+    if (legendEl && typeof legendEl.cloneNode === 'function') {
+      chartZoomBody.appendChild(legendEl.cloneNode(true));
+    }
+    chartZoomModal.classList.add('open');
+    chartZoomModal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeChartZoom() {
+    if (!chartZoomModal) return;
+    chartZoomModal.classList.remove('open');
+    chartZoomModal.setAttribute('aria-hidden', 'true');
+  }
+
   /* Theme Toggle */
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
@@ -253,6 +285,8 @@
   btnOverview.addEventListener('click', toggleOverview);
   btnOverviewClose.addEventListener('click', closeOverview);
   overviewBackdrop.addEventListener('click', closeOverview);
+  if (chartZoomClose) chartZoomClose.addEventListener('click', closeChartZoom);
+  if (chartZoomBackdrop) chartZoomBackdrop.addEventListener('click', closeChartZoom);
   btnTheme.addEventListener('click', toggleTheme);
   btnFullscreen.addEventListener('click', toggleFullscreen);
   timerToggle.addEventListener('click', toggleTimer);
@@ -266,6 +300,10 @@
       return;
     }
 
+    if (e.key === 'Escape' && chartZoomModal && chartZoomModal.classList.contains('open')) {
+      closeChartZoom();
+      return;
+    }
     if (e.key === 'Escape' && overviewModal.classList.contains('open')) {
       closeOverview();
       return;
@@ -274,7 +312,7 @@
     if (e.key === 't' || e.key === 'T') { e.preventDefault(); toggleTheme(); return; }
     if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFullscreen(); return; }
 
-    if (overviewModal.classList.contains('open')) return;
+    if (overviewModal.classList.contains('open') || (chartZoomModal && chartZoomModal.classList.contains('open'))) return;
 
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
@@ -313,7 +351,7 @@
   }, { passive: true });
 
   // Initialize
-  window.PresentationApp = { goTo, nextSlide, prevSlide, toggleOverview, toggleTheme };
+  window.PresentationApp = { goTo, nextSlide, prevSlide, toggleOverview, toggleTheme, openChartZoom, closeChartZoom };
   if (window.LabMotion) window.LabMotion.initCanvas();
   const savedTheme = localStorage.getItem('rt_pres_theme') || 'dark';
   applyTheme(savedTheme);

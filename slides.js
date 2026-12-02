@@ -205,7 +205,7 @@
             <span style="font-size:0.78rem;color:var(--text-muted)">f<sub>i</sub> = สัดส่วนจำนวนอิเล็กตรอน, n<sub>i</sub> = จำนวนอะตอม (แบบจำลองประมาณค่า)</span>
           </div>
 
-          <div class="grid-asymmetric">
+          <div class="grid-asymmetric-chart">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="card reveal" style="--d:2">
                 <div class="card-title"><span>Atomic Number Reference (Z)</span><span class="badge">10 Elements</span></div>
@@ -262,6 +262,8 @@
       mount(root) {
         C.renderBarChart(root.querySelector('#chart-a1-zeff'), {
           title: 'Effective Atomic Number Comparison',
+          width: 580,
+          height: 295,
           categories: D.teamA.materialsZeff.map(m => `${m.index}. ${m.formula}`),
           yLabel: 'Effective atomic number (Zeff)',
           xLabel: 'Material index (1–5)',
@@ -388,6 +390,8 @@
         const draw = (cursorX, animate) => {
           C.renderLineChart(chartEl, {
             title: 'Transmission (%) vs Thickness',
+            width: 600,
+            height: 310,
             xLabel: 'Thickness (cm)',
             yLabel: 'Transmission (%)',
             xTickUnit: 'x (cm)',
@@ -491,6 +495,8 @@
       mount(root) {
         C.renderLineChart(root.querySelector('#chart-a2-ln'), {
           title: 'ln(I/I0) vs Thickness',
+          width: 600,
+          height: 315,
           xLabel: 'Thickness (cm)',
           yLabel: 'ln(I / I₀)',
           xTickUnit: 'x (cm)',
@@ -507,7 +513,7 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 7: Team A | A3 Half-Value Layer & Critical Thinking (Page 7)
+       SLIDE 7: Team A | A3 Half-Value Layer & Big HVL Charts (Page 7)
        ---------------------------------------------------------------------- */
     {
       id: 7,
@@ -517,14 +523,14 @@
       title: 'Team A | A3 Half-Value Layer (HVL)',
       render() {
         return `
-          ${header('Team A · Beam Quality', 'A3 Half-Value Layer &amp; Critical Thinking', 'ความหนาวัสดุที่ลดความเข้มรังสีลงเหลือ 50% — อ่านจากกราฟ A2 และคำนวณจากสมการ', 'PDF Page 7')}
+          ${header('Team A · Beam Quality', 'A3 Half-Value Layer (HVL)', 'ความหนาวัสดุที่ลดความเข้มรังสีลงเหลือ 50% — อ่านจากกราฟ A2 และคำนวณจากสมการ', 'PDF Page 7')}
           <div class="formula-strip reveal" style="--d:1">
             <span class="formula-pill">HVL = ln(2) / μ</span>
             <span class="formula-pill">I = I₀ (0.5)ⁿ</span>
             <span style="font-size:0.78rem;color:var(--text-muted)">Fat: ln(2)/0.15 = 4.62 cm · Soft: 3.47 cm · Bone: 1.39 cm</span>
           </div>
 
-          <div class="grid-asymmetric">
+          <div class="grid-asymmetric-chart">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="card reveal" style="--d:2">
                 <div class="card-title"><span>Calculated vs Graphical HVL (50% Transmission)</span></div>
@@ -567,14 +573,52 @@
               </div>
             </div>
 
-            <div class="card reveal" style="--d:3">
-              <div class="card-title"><span>Critical Thinking (4 Questions)</span><span class="badge">Team A Q&amp;A</span></div>
-              <div class="qa-list">
-                ${D.teamA.a3CriticalThinking.map((item, idx) => qaCard(item.q, item.a, idx + 2)).join('')}
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card reveal" style="--d:2">
+                <div class="card-title"><span>เปรียบเทียบ HVL ของ Fat, Soft tissue และ Bone</span><span class="badge">HVL (cm)</span></div>
+                <div class="chart-box" id="chart-a3-hvl-bar"></div>
+              </div>
+              <div class="card reveal" style="--d:3">
+                <div class="card-title"><span>Exponential Decay Across Multiple HVLs (n = 0–5)</span><span class="badge">50% per HVL</span></div>
+                <div class="chart-box" id="chart-a3-decay"></div>
               </div>
             </div>
           </div>
         `;
+      },
+      mount(root) {
+        C.renderBarChart(root.querySelector('#chart-a3-hvl-bar'), {
+          title: 'HVL Comparison by Material (cm)',
+          width: 600,
+          height: 195,
+          categories: D.teamA.hvlTable.map(r => r.material),
+          yLabel: 'HVL (cm)',
+          unit: ' cm',
+          yMax: 5.5,
+          series: [{
+            name: 'HVL (cm)',
+            color: '#38bdf8',
+            colors: ['#38bdf8', '#fb7185', '#84cc16'],
+            values: D.teamA.hvlTable.map(r => r.calcHvl)
+          }]
+        });
+        C.renderLineChart(root.querySelector('#chart-a3-decay'), {
+          title: 'Transmission (%) vs Number of HVLs',
+          width: 600,
+          height: 205,
+          xLabel: 'Number of HVLs (n)',
+          yLabel: 'Transmission (%)',
+          xTickUnit: 'n HVL',
+          yTickUnit: '%T',
+          xMin: 0, xMax: 5, yMin: 0, yMax: 108,
+          showLegend: false,
+          hLine: { y: 50, label: '1 HVL = 50%', color: '#f59e0b' },
+          series: [{
+            name: 'Transmission (%)',
+            color: '#22d3ee',
+            points: D.teamA.multipleHvls.map(r => ({ x: r.n, y: r.transmission }))
+          }]
+        });
       }
     },
 
@@ -595,7 +639,7 @@
             <span style="font-size:0.78rem;color:var(--text-muted)">Air–Bone ให้ Subject contrast สูงสุด (91.75%) ขณะที่ Fat–Soft tissue ต่ำสุด (22.12%)</span>
           </div>
 
-          <div class="grid-asymmetric">
+          <div class="grid-asymmetric-chart">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="card reveal" style="--d:2">
                 <div class="card-title"><span>B1: Transmitted Intensity (x = 5 cm) &amp; Material Pairs</span></div>
@@ -653,7 +697,9 @@
       },
       mount(root) {
         C.renderLineChart(root.querySelector('#chart-b2-kvp'), {
-          title: 'Effect of kVp',
+          title: 'Effect of kVp on Subject Contrast (%)',
+          width: 600,
+          height: 335,
           xLabel: 'Tube voltage (kVp)',
           yLabel: 'Subject contrast (%)',
           xTickUnit: 'kVp',
@@ -751,6 +797,8 @@
         const draw = (sc, animate) => {
           C.renderLineChart(chartEl, {
             title: 'Subject Contrast vs Scatter Intensity',
+            width: 600,
+            height: 315,
             xLabel: 'Scatter intensity (units)',
             yLabel: 'Resulting contrast (%)',
             xTickUnit: 'Scatter',
@@ -792,105 +840,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 10: Team B | Critical Thinking Part 1 (Page 10)
+       SLIDE 10: Team C | C1 Optical Density + Interactive Lightbox (Page 12)
        ---------------------------------------------------------------------- */
     {
       id: 10,
-      section: 'team-b',
-      sectionLabel: 'Team B · Q1–Q3',
-      accent: 'amber',
-      title: 'Team B | Critical Thinking (kVp & Scatter Physics)',
-      render() {
-        const q1 = D.teamB.criticalThinking1[0];
-        const q3 = D.teamB.criticalThinking1[2];
-        return `
-          ${header('Team B · Clinical Interpretation', 'Critical Thinking: kVp, Chest vs Extremity &amp; Scatter', 'วิเคราะห์กลไกการลดทอนของรังสีต่อความแตกต่างของภาพทางคลินิก', 'PDF Page 10')}
-          <div class="grid-2" style="margin-bottom:12px;">
-            ${qaCard(q1.q, q1.a, 1)}
-            ${qaCard(q3.q, q3.a, 2)}
-          </div>
-
-          <div class="card card-accent reveal" style="--d:3">
-            <div class="card-title"><span>2. เปรียบเทียบ kVp ของ Chest Radiography และ Extremity Radiography</span><span class="badge badge-amber">Clinical Technique</span></div>
-            <div class="grid-2">
-              <div class="qa-card" style="border-left-color:#38bdf8;">
-                <div class="qa-q" style="display:flex;justify-content:space-between;">
-                  <span>Chest Radiography</span>
-                  <span class="badge">100–125 kVp · Low Contrast</span>
-                </div>
-                <div class="qa-a">
-                  เนื่องจากทรวงอกประกอบด้วยโครงสร้างที่มีความหนาแน่นต่างกันมาก การใช้ kVp สูงช่วยให้ลำรังสีทะลุผ่านกระดูกซี่โครงและบริเวณหลังหัวใจได้ ทำให้มองเห็นรายละเอียดของเนื้อปอดและเส้นเลือดได้พร้อมกันโดยไม่เกิดภาพขาวโพลนหรือดำมืดจนเกินไป อีกทั้งยังช่วยลดปริมาณรังสีที่ผู้ป่วยได้รับ
-                </div>
-              </div>
-              <div class="qa-card" style="border-left-color:#f59e0b;">
-                <div class="qa-q" style="display:flex;justify-content:space-between;">
-                  <span>Extremity Radiography</span>
-                  <span class="badge badge-amber">50–65 kVp · High Contrast</span>
-                </div>
-                <div class="qa-a">
-                  เนื่องจากอวัยวะส่วนปลายมีความหนาไม่มากและต้องการดูรายละเอียดความแตกต่างระหว่างโครงสร้างกับเนื้อเยื่ออ่อนรอบข้าง การใช้ kVp ต่ำจะส่งเสริมการเกิด Photoelectric effect ทำให้เห็นขอบเขตของกระดูกชัดเจนที่สุด
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-    },
-
-    /* ----------------------------------------------------------------------
-       SLIDE 11: Team B | Critical Thinking Part 2 (Page 11)
-       ---------------------------------------------------------------------- */
-    {
-      id: 11,
-      section: 'team-b',
-      sectionLabel: 'Team B · Q4–Q5',
-      accent: 'amber',
-      title: 'Team B | Collimation vs Grid & Image Quality Pillars',
-      render() {
-        const { q4, q5 } = D.teamB.criticalThinking2;
-        return `
-          ${header('Team B · Scatter Control & Holistic Quality', 'Collimation vs Grid &amp; ปัจจัยร่วมของคุณภาพภาพ', 'เปรียบเทียบวิธีลดรังสีกระเจิงและข้อจำกัดของการพิจารณา Subject Contrast เพียงอย่างเดียว', 'PDF Page 11')}
-          <div class="card reveal" style="--d:1;margin-bottom:12px;">
-            <div class="card-title"><span>${q4.title}</span><span class="badge badge-amber">Q4 Comparison</span></div>
-            <div class="grid-2">
-              <div class="qa-card" style="border-left-color:#34d399;">
-                <div class="qa-q">Collimation (จำกัดขนาดลำรังสี)</div>
-                <div class="qa-a">
-                  <strong>• ผลต่อ Contrast:</strong> ${q4.collimation.contrast}<br>
-                  <strong>• ผลต่อ Patient Dose:</strong> <span style="color:#34d399;font-weight:600">${q4.collimation.dose}</span>
-                </div>
-              </div>
-              <div class="qa-card" style="border-left-color:#fb7185;">
-                <div class="qa-q">Grid (ตะแกรงกรองรังสีกระเจิง)</div>
-                <div class="qa-a">
-                  <strong>• ผลต่อ Contrast:</strong> ${q4.grid.contrast}<br>
-                  <strong>• ผลต่อ Patient Dose:</strong> <span style="color:#fb7185;font-weight:600">${q4.grid.dose}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card card-accent reveal" style="--d:2">
-            <div class="card-title"><span>${q5.title}</span><span class="badge badge-rose">คำตอบ: ไม่สามารถรับประกันได้</span></div>
-            <p style="margin:0 0 10px;font-size:0.85rem;color:var(--text-secondary)">${q5.summary}</p>
-            <div class="grid-3">
-              ${q5.pillars.map(p => `
-                <div class="qa-card">
-                  <div class="qa-q">${p.no}) ${p.name}</div>
-                  <div class="qa-a">${p.desc}</div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }
-    },
-
-    /* ----------------------------------------------------------------------
-       SLIDE 12: Team C | C1 Optical Density + Interactive Lightbox (Page 12)
-       ---------------------------------------------------------------------- */
-    {
-      id: 12,
       section: 'team-c',
       sectionLabel: 'Team C · C1 OD',
       accent: 'violet',
@@ -904,7 +857,7 @@
             <span class="formula-pill">T₂ / T₁ = 10<sup>−ΔOD</sup></span>
           </div>
 
-          <div class="grid-asymmetric">
+          <div class="grid-asymmetric-chart">
             <div style="display:flex;flex-direction:column;gap:12px;">
               <div class="grid-2" style="gap:10px;">
                 <div class="card reveal" style="--d:2">
@@ -967,6 +920,8 @@
         const draw = (curOd, animate) => {
           C.renderLineChart(chartEl, {
             title: 'Light Transmission (%) vs Optical Density',
+            width: 600,
+            height: 315,
             xLabel: 'Optical density (OD)',
             yLabel: 'Light transmission (%)',
             xTickUnit: 'OD',
@@ -996,10 +951,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 13: Team C | C2 H&D Characteristic Curve (Page 13)
+       SLIDE 11: Team C | C2 H&D Characteristic Curve (Page 13)
        ---------------------------------------------------------------------- */
     {
-      id: 13,
+      id: 11,
       section: 'team-c',
       sectionLabel: 'Team C · C2 H&D',
       accent: 'violet',
@@ -1007,7 +962,7 @@
       render() {
         return `
           ${header('Team C · Sensitometry', 'C2 H&amp;D Characteristic Curve (Film A vs Film B)', 'Base + Fog = 0.20 ทั้งสองฟิล์ม คำนวณ log₁₀(E / Eref) แล้วพล็อตกราฟแสดงช่วงต่างๆ', 'PDF Page 13')}
-          <div class="grid-asymmetric-chart">
+          <div class="grid-asymmetric-graph">
             <div class="card reveal" style="--d:1">
               <div class="card-title"><span>ข้อมูลการทดสอบความไวของฟิล์ม</span><span class="badge">10 Exposures</span></div>
               <div class="table-wrap">
@@ -1070,6 +1025,8 @@
 
           C.renderLineChart(chartEl, {
             title: 'Optical Density vs Log Relative Exposure',
+            width: 640,
+            height: 345,
             xLabel: 'Log relative exposure',
             yLabel: 'Optical density (OD)',
             xTickUnit: 'log E',
@@ -1104,10 +1061,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 14: Team C | C3 Film Contrast, Speed & Latitude (Page 14)
+       SLIDE 12: Team C | C3 Film Contrast, Speed & Latitude + Comparison Chart (Page 14)
        ---------------------------------------------------------------------- */
     {
-      id: 14,
+      id: 12,
       section: 'team-c',
       sectionLabel: 'Team C · C3',
       accent: 'violet',
@@ -1121,9 +1078,9 @@
             <span class="formula-pill">Log latitude = log E<sub>max</sub> − log E<sub>min</sub></span>
           </div>
 
-          <div class="grid-asymmetric">
+          <div class="grid-asymmetric-chart">
             <div class="card reveal" style="--d:2">
-              <div class="card-title"><span>ตารางเปรียบเทียบสมบัติฟิล์ม A และ B</span><span class="badge">Scorecard</span></div>
+              <div class="card-title"><span>ตารางเปรียบเทียบสมบัติฟิล์ม A และ B</span><span class="badge badge-violet">Scorecard</span></div>
               <div class="table-wrap">
                 <table class="data-table">
                   <thead><tr><th>Parameter</th><th class="num">Film A</th><th class="num">Film B</th></tr></thead>
@@ -1140,26 +1097,45 @@
               </div>
             </div>
 
-            <div class="card reveal" style="--d:3">
-              <div class="card-title"><span>Critical Thinking (6 Questions)</span><span class="badge">Team C Q&amp;A</span></div>
-              <div class="qa-list">
-                ${D.teamC.c3CriticalThinking.map((item, idx) => qaCard(item.q, item.a, idx + 1)).join('')}
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card reveal" style="--d:2">
+                <div class="card-title"><span>กราฟเปรียบเทียบ Film A vs Film B (Contrast, Latitude &amp; Speed)</span><span class="badge badge-violet">Grouped Chart</span></div>
+                <div class="chart-box" id="chart-c3-compare"></div>
+              </div>
+              <div class="kpi-row reveal" style="--d:3">
+                <div class="kpi-box"><div class="kpi-label">Higher Contrast</div><div class="kpi-value" style="font-size:1rem;color:#fb7185">Film A (γ=2.49)</div><div class="kpi-sub">ช่วงเส้นตรงชันกว่า Film B (1.50)</div></div>
+                <div class="kpi-box"><div class="kpi-label">Wider Latitude</div><div class="kpi-value" style="font-size:1rem;color:#38bdf8">Film B (1.43)</div><div class="kpi-sub">รองรับ exposure กว้างกว่า (เหมาะกับ Chest)</div></div>
+                <div class="kpi-box"><div class="kpi-label">Higher Speed</div><div class="kpi-value" style="font-size:1rem">Film A (1.03×)</div><div class="kpi-sub">ใช้รังสีน้อยกว่าเล็กน้อยที่ OD 1.20</div></div>
               </div>
             </div>
           </div>
         `;
+      },
+      mount(root) {
+        C.renderBarChart(root.querySelector('#chart-c3-compare'), {
+          title: 'Film A vs Film B Key Metrics',
+          width: 600,
+          height: 270,
+          categories: ['Gradient (γ)', 'Log Latitude', 'Relative Speed'],
+          yLabel: 'Value',
+          yMax: 2.9,
+          series: [
+            { name: 'Film A (High Contrast)', color: '#fb7185', values: [2.49, 0.88, 1.03] },
+            { name: 'Film B (Wide Latitude)', color: '#38bdf8', values: [1.50, 1.43, 1.00] }
+          ]
+        });
       }
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 15: Team D | D1 Quantum Noise (Page 15)
+       SLIDE 13: Team D | D1 Quantum Noise — Data & 4× Dose Rule (Page 15)
        ---------------------------------------------------------------------- */
     {
-      id: 15,
+      id: 13,
       section: 'team-d',
-      sectionLabel: 'Team D · D1 Noise',
+      sectionLabel: 'Team D · D1 Data',
       accent: 'emerald',
-      title: 'Team D | D1 Quantum Noise',
+      title: 'Team D | D1 Quantum Noise — Data & 4× Dose Rule',
       render() {
         return `
           ${header('Team D · Noise, SNR & CNR', 'D1 Quantum Noise &amp; Dose-Noise Scaling', 'Quantum-limited model: 1 mAs ให้โฟตอนเฉลี่ย 100 โฟตอน (ปัจจัยอื่นคงที่)', 'PDF Page 15')}
@@ -1169,12 +1145,12 @@
             <span class="formula-pill">SNR = √N</span>
           </div>
 
-          <div class="grid-2" style="margin-bottom:12px;">
+          <div class="grid-2">
             <div class="card reveal" style="--d:2">
-              <div class="card-title"><span>ตารางข้อมูล Quantum Noise (1 → 64 mAs)</span></div>
+              <div class="card-title"><span>ตารางข้อมูล Quantum Noise (1 → 64 mAs)</span><span class="badge badge-green">7 Levels</span></div>
               <div class="table-wrap">
-                <table class="data-table compact">
-                  <thead><tr><th>mAs</th><th class="num">N</th><th class="num">Abs. noise</th><th class="num">Rel. noise (%)</th><th class="num">SNR</th></tr></thead>
+                <table class="data-table">
+                  <thead><tr><th>mAs</th><th class="num">N (photons)</th><th class="num">Abs. noise</th><th class="num">Rel. noise (%)</th><th class="num">SNR</th></tr></thead>
                   <tbody>
                     ${D.teamD.d1Quantum.map(r => `
                       <tr>
@@ -1189,55 +1165,74 @@
               </div>
             </div>
 
-            <div class="card reveal" style="--d:2">
-              <div class="card-title"><span>Problem Solving (ที่ 5 mAs มี relative noise 10%)</span><span class="badge badge-green">4× Rule</span></div>
-              <div class="table-wrap" style="margin-bottom:8px;">
-                <table class="data-table compact">
-                  <thead><tr><th>Target noise</th><th class="num">Required mAs</th><th class="num">Relative dose</th></tr></thead>
-                  <tbody>
-                    ${D.teamD.d1Problem.map(r => `<tr><td><strong>${r.target}</strong></td><td class="num">${r.mas}</td><td class="num"><strong>${r.relDose}×</strong></td></tr>`).join('')}
-                  </tbody>
-                </table>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card reveal" style="--d:2">
+                <div class="card-title"><span>Problem Solving (ที่ 5 mAs มี relative noise 10%)</span><span class="badge badge-green">4× Dose Rule</span></div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead><tr><th>Target noise</th><th class="num">Required mAs</th><th class="num">Relative dose</th></tr></thead>
+                    <tbody>
+                      ${D.teamD.d1Problem.map(r => `<tr><td><strong>${r.target}</strong></td><td class="num">${r.mas}</td><td class="num"><strong>${r.relDose}×</strong></td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div class="grid-2" style="gap:8px;">
+              <div class="grid-2 reveal" style="--d:3">
                 <div class="qa-card"><div class="qa-q">Absolute noise (√N)</div><div class="qa-a">ปริมาณผันผวนของสัญญาณ เพิ่มขึ้นเมื่อจำนวนโฟตอนเพิ่มขึ้น</div></div>
-                <div class="qa-card"><div class="qa-q">Relative noise (100/√N)</div><div class="qa-a">ความผันผวนเทียบกับสัญญาณทั้งหมด ลดลงเมื่อจำนวนโฟตอนเพิ่มขึ้น</div></div>
+                <div class="qa-card"><div class="qa-q">Relative noise (100/√N)</div><div class="qa-a">ความผันผวนเทียบกับสัญญาณทั้งหมด ลดลงเมื่อจำนวนโฟตอนเพิ่มขึ้น (ลด Noise ครึ่งหนึ่ง ต้องใช้ Dose เพิ่ม 4 เท่า)</div></div>
               </div>
             </div>
           </div>
+        `;
+      }
+    },
 
-          <div class="grid-3 reveal" style="--d:3">
+    /* ----------------------------------------------------------------------
+       SLIDE 14: Team D | D1 Quantum Noise — 3 Big Charts Dashboard (Page 15)
+       ---------------------------------------------------------------------- */
+    {
+      id: 14,
+      section: 'team-d',
+      sectionLabel: 'Team D · D1 Graphs',
+      accent: 'emerald',
+      title: 'Team D | D1 Quantum Noise — Visual Analysis (3 Charts)',
+      render() {
+        return `
+          ${header('Team D · Quantum Noise Graphs', 'D1 Visual Analysis: N vs Noise, mAs vs %Noise &amp; mAs vs SNR', 'ขยายเต็มตาทั้ง 3 กราฟ — คลิกปุ่ม Zoom มุมขวาบนของแต่ละกราฟเพื่อขยายใหญ่สุดได้', 'PDF Page 15')}
+          <div class="grid-2 reveal" style="--d:1;margin-bottom:12px;">
             <div class="card"><div class="chart-box" id="chart-d1-abs"></div></div>
             <div class="card"><div class="chart-box" id="chart-d1-rel"></div></div>
-            <div class="card"><div class="chart-box" id="chart-d1-snr"></div></div>
+          </div>
+          <div class="card reveal" style="--d:2">
+            <div class="chart-box" id="chart-d1-snr"></div>
           </div>
         `;
       },
       mount(root) {
         const rows = D.teamD.d1Quantum;
         C.renderLineChart(root.querySelector('#chart-d1-abs'), {
-          title: 'N vs Absolute Noise', xLabel: 'N (photons)', yLabel: 'Absolute noise',
-          height: 195, showLegend: false, xMin: 0, xMax: 6600, yMin: 0, yMax: 88,
+          title: 'N vs Absolute Noise (σN = √N)', xLabel: 'N (Number of photons)', yLabel: 'Absolute noise',
+          width: 580, height: 235, showLegend: false, xMin: 0, xMax: 6600, yMin: 0, yMax: 88,
           series: [{ name: 'σN = √N', color: '#38bdf8', points: rows.map(r => ({ x: r.n, y: r.absNoise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-d1-rel'), {
           title: 'mAs vs Relative Noise (%)', xLabel: 'mAs', yLabel: 'Relative noise (%)',
-          height: 195, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 11,
+          width: 580, height: 235, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 11,
           series: [{ name: '%Noise', color: '#f59e0b', points: rows.map(r => ({ x: r.mas, y: r.relNoise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-d1-snr'), {
-          title: 'mAs vs SNR', xLabel: 'mAs', yLabel: 'SNR',
-          height: 195, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 88,
+          title: 'mAs vs SNR (√N)', xLabel: 'mAs', yLabel: 'SNR',
+          width: 1100, height: 220, showLegend: false, xMin: 0, xMax: 66, yMin: 0, yMax: 88,
           series: [{ name: 'SNR', color: '#34d399', points: rows.map(r => ({ x: r.mas, y: r.snr })) }]
         });
       }
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 16: Team D | D2 ROI Statistical Analysis (Page 16)
+       SLIDE 15: Team D | D2 ROI Statistical Analysis (Page 16)
        ---------------------------------------------------------------------- */
     {
-      id: 16,
+      id: 15,
       section: 'team-d',
       sectionLabel: 'Team D · D2 ROI',
       accent: 'emerald',
@@ -1308,17 +1303,17 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 17: Team D | D3 Contrast-to-Noise Ratio & Q&A (Page 16-17)
+       SLIDE 16: Team D | D3 Contrast-to-Noise Ratio & Big Bar Chart (Page 16)
        ---------------------------------------------------------------------- */
     {
-      id: 17,
+      id: 16,
       section: 'team-d',
       sectionLabel: 'Team D · D3 CNR',
       accent: 'emerald',
       title: 'Team D | D3 Contrast-to-Noise Ratio (CNR)',
       render() {
         return `
-          ${header('Team D · Lesion Detectability', 'D3 Contrast-to-Noise Ratio (CNR) &amp; Critical Thinking', 'เปรียบเทียบ Background SNR และ CNR ของภาพจำลอง A–F', 'PDF Page 16–17')}
+          ${header('Team D · Lesion Detectability', 'D3 Contrast-to-Noise Ratio (CNR)', 'เปรียบเทียบ Background SNR และ CNR ของภาพจำลอง A–F', 'PDF Page 16')}
           <div class="formula-strip reveal" style="--d:1">
             <span class="formula-pill">CNR = |Object mean − Background mean| / Background SD</span>
             <span class="formula-pill">SNR = Object mean / Background SD</span>
@@ -1329,7 +1324,7 @@
               <div class="card reveal" style="--d:2">
                 <div class="card-title"><span>ตารางข้อมูลภาพ A–F</span><span class="badge badge-green">6 Cases</span></div>
                 <div class="table-wrap">
-                  <table class="data-table compact">
+                  <table class="data-table">
                     <thead><tr><th>Img</th><th class="num">Obj</th><th class="num">BG</th><th class="num">SD</th><th class="num">Noise</th><th class="num">SNR</th><th class="num">CNR</th></tr></thead>
                     <tbody>
                       ${D.teamD.d3Images.map(r => `
@@ -1345,27 +1340,26 @@
                 </div>
               </div>
 
-              <div class="card reveal" style="--d:3">
-                <div class="card-title"><span>เปรียบเทียบ Background SNR และ CNR ของภาพ A–F</span></div>
-                <div class="chart-box" id="chart-d3-cnr"></div>
+              <div class="kpi-row reveal" style="--d:3">
+                <div class="kpi-box"><div class="kpi-label">Best CNR</div><div class="kpi-value" style="font-size:1rem">Img A (10)</div><div class="kpi-sub">SNR = 30 · Noise 5%</div></div>
+                <div class="kpi-box"><div class="kpi-label">Lowest CNR</div><div class="kpi-value" style="font-size:1rem;color:#fb7185">Img E (1)</div><div class="kpi-sub">Low contrast (Obj 110)</div></div>
               </div>
             </div>
 
             <div class="card reveal" style="--d:3">
-              <div class="card-title"><span>Critical Thinking (3 Questions)</span><span class="badge badge-green">Team D Q&amp;A</span></div>
-              <div class="qa-list">
-                ${D.teamD.d3CriticalThinking.map((item, idx) => qaCard(item.q, item.a, idx + 1)).join('')}
-              </div>
+              <div class="card-title"><span>กราฟเปรียบเทียบ Background SNR และ CNR ของภาพ A–F</span><span class="badge badge-green">Grouped Bar Chart</span></div>
+              <div class="chart-box" id="chart-d3-cnr"></div>
             </div>
           </div>
         `;
       },
       mount(root) {
         C.renderBarChart(root.querySelector('#chart-d3-cnr'), {
-          title: 'SNR vs CNR (Images A–F)',
+          title: 'Background SNR vs CNR (Images A–F)',
           categories: D.teamD.d3Images.map(r => `Img ${r.id}`),
           yLabel: 'Value',
-          height: 205,
+          width: 620,
+          height: 350,
           yMax: 34,
           series: [
             { name: 'SNR', color: '#38bdf8', values: D.teamD.d3Images.map(r => r.snr) },
@@ -1376,10 +1370,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 18: Part E | Integrated Case 1 + Simulated X-ray Film Lightbox (Page 18)
+       SLIDE 17: Part E | Integrated Case 1 + Simulated X-ray Film Lightbox (Page 18)
        ---------------------------------------------------------------------- */
     {
-      id: 18,
+      id: 17,
       section: 'part-e',
       sectionLabel: 'Part E · Case 1',
       accent: 'blue',
@@ -1460,10 +1454,10 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 19: Part E | Integrated Case 1 Physical Chain Narrative (Page 19)
+       SLIDE 18: Part E | Integrated Case 1 Physical Chain Narrative (Page 19)
        ---------------------------------------------------------------------- */
     {
-      id: 19,
+      id: 18,
       section: 'part-e',
       sectionLabel: 'Part E · Chain',
       accent: 'blue',
@@ -1486,22 +1480,22 @@
     },
 
     /* ----------------------------------------------------------------------
-       SLIDE 20: Part E | Integrated Case 2 & All 4 Charts (Page 20)
+       SLIDE 19: Part E | Integrated Case 2 Data & Decision (Page 20)
        ---------------------------------------------------------------------- */
     {
-      id: 20,
+      id: 19,
       section: 'part-e',
-      sectionLabel: 'Part E · Case 2',
+      sectionLabel: 'Part E · Case 2 Data',
       accent: 'blue',
-      title: 'Part E | Integrated Case 2: Digital Phantom & Dose Optimization',
+      title: 'Part E | Integrated Case 2: Protocol Selection & ALARA',
       render() {
         return `
-          ${header('Part E · Optimization (ALARA)', 'Integrated Case 2: Image Quality &amp; Dose Optimization', 'คง kVp, SID และปัจจัยอื่นไว้ · เกณฑ์สมมติ CNR ≥ 2.5 · FOM = CNR² / relative dose', 'PDF Page 20')}
-          <div class="grid-asymmetric" style="margin-bottom:10px;">
+          ${header('Part E · Optimization (ALARA)', 'Integrated Case 2: Digital Low-Contrast Phantom &amp; Dose Decision', 'คง kVp, SID และปัจจัยอื่นไว้ · เกณฑ์สมมติ CNR ≥ 2.5 · FOM = CNR² / relative dose', 'PDF Page 20')}
+          <div class="grid-asymmetric-wide">
             <div class="card reveal" style="--d:1">
-              <div class="card-title"><span>ตารางเปรียบเทียบ Protocol P1–P5</span><span class="badge badge-green">Optimal: P4</span></div>
+              <div class="card-title"><span>ตารางเปรียบเทียบ Protocol P1–P5</span><span class="badge badge-green">Optimal: P4 ★</span></div>
               <div class="table-wrap">
-                <table class="data-table compact">
+                <table class="data-table">
                   <thead><tr><th>Proto</th><th class="num">mAs</th><th class="num">Obj</th><th class="num">BG</th><th class="num">SD</th><th class="num">Dose</th><th class="num">Noise</th><th class="num">SNR</th><th class="num">CNR</th><th class="num">FOM</th></tr></thead>
                   <tbody>
                     ${D.partE.case2Protocols.map(r => `
@@ -1525,7 +1519,7 @@
 
             <div class="card card-accent reveal" style="--d:2">
               <div class="card-title"><span>การตัดสินใจเลือก Protocol &amp; วิเคราะห์ 20 vs 40 mAs</span><span class="badge">CNR ≥ 2.5</span></div>
-              <p style="margin:0 0 8px;font-size:0.82rem;line-height:1.58;color:var(--text-secondary)">${D.partE.case2Answer}</p>
+              <p style="margin:0 0 12px;font-size:0.86rem;line-height:1.65;color:var(--text-secondary)">${D.partE.case2Answer}</p>
               <div class="kpi-row">
                 <div class="kpi-box"><div class="kpi-label">Selected</div><div class="kpi-value">P4 (20 mAs)</div><div class="kpi-sub">CNR = 2.83 (Pass)</div></div>
                 <div class="kpi-box"><div class="kpi-label">20 → 40 mAs Dose</div><div class="kpi-value" style="color:#fb7185">+100%</div><div class="kpi-sub">4 → 8 Rel. Dose</div></div>
@@ -1534,8 +1528,23 @@
               </div>
             </div>
           </div>
+        `;
+      }
+    },
 
-          <div class="grid-4 reveal" style="--d:3">
+    /* ----------------------------------------------------------------------
+       SLIDE 20: Part E | Integrated Case 2 — 4-Chart Optimization Dashboard (Page 20)
+       ---------------------------------------------------------------------- */
+    {
+      id: 20,
+      section: 'part-e',
+      sectionLabel: 'Part E · Case 2 Graphs',
+      accent: 'blue',
+      title: 'Part E | Integrated Case 2: 4-Chart Optimization Dashboard',
+      render() {
+        return `
+          ${header('Part E · Optimization Graphs', 'Case 2 Visual Dashboard: Noise, SNR, CNR &amp; FOM', 'แสดงครบทั้ง 4 กราฟขนาดใหญ่แบบ 2×2 — คลิกปุ่ม Zoom บนกราฟใดก็ได้เพื่อขยายเต็มจอ', 'PDF Page 20')}
+          <div class="grid-2 reveal" style="--d:1">
             <div class="card"><div class="chart-box" id="chart-e2-noise"></div></div>
             <div class="card"><div class="chart-box" id="chart-e2-snr"></div></div>
             <div class="card"><div class="chart-box" id="chart-e2-cnr"></div></div>
@@ -1546,23 +1555,23 @@
       mount(root) {
         const rows = D.partE.case2Protocols;
         C.renderLineChart(root.querySelector('#chart-e2-noise'), {
-          title: 'mAs vs Noise (%)', xLabel: 'mAs', yLabel: 'Noise (%)', height: 175, showLegend: false,
+          title: 'mAs vs Noise (%)', xLabel: 'mAs', yLabel: 'Noise (%)', width: 580, height: 225, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 22,
           series: [{ name: 'Noise (%)', color: '#f59e0b', points: rows.map(r => ({ x: r.mas, y: r.noise })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-snr'), {
-          title: 'mAs vs SNR', xLabel: 'mAs', yLabel: 'SNR', height: 175, showLegend: false,
+          title: 'mAs vs SNR', xLabel: 'mAs', yLabel: 'SNR', width: 580, height: 225, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 22,
           series: [{ name: 'SNR', color: '#34d399', points: rows.map(r => ({ x: r.mas, y: r.snr })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-cnr'), {
-          title: 'Relative Dose vs CNR', xLabel: 'Relative dose', yLabel: 'CNR', height: 175, showLegend: false,
+          title: 'Relative Dose vs CNR (Optimal: P4 @ Dose 4)', xLabel: 'Relative dose', yLabel: 'CNR', width: 580, height: 225, showLegend: false,
           xMin: 0, xMax: 8.5, yMin: 0, yMax: 4.5,
           hLine: { y: 2.5, label: 'Min CNR = 2.5', color: '#fb7185' },
           series: [{ name: 'CNR', color: '#60a5fa', highlightIndex: 3, points: rows.map(r => ({ x: r.relDose, y: r.cnr })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-fom'), {
-          title: 'mAs vs FOM (Constant)', xLabel: 'mAs', yLabel: 'FOM', height: 175, showLegend: false,
+          title: 'mAs vs FOM (Constant = 2)', xLabel: 'mAs', yLabel: 'FOM', width: 580, height: 225, showLegend: false,
           xMin: 0, xMax: 44, yMin: 0, yMax: 4, smooth: false,
           series: [{ name: 'FOM = 2', color: '#a78bfa', points: rows.map(r => ({ x: r.mas, y: r.fom })) }]
         });

@@ -64,12 +64,28 @@
     return d;
   }
 
+  function attachZoomBtn(container, title, svg, leg) {
+    if (!container || typeof document === 'undefined' || !document.createElement) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chart-zoom-btn';
+    btn.title = 'ขยายกราฟเต็มจอ';
+    btn.innerHTML = '🔍 Zoom';
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (window.PresentationApp && typeof window.PresentationApp.openChartZoom === 'function') {
+        window.PresentationApp.openChartZoom(title || 'Chart', svg, leg);
+      }
+    });
+    container.appendChild(btn);
+  }
+
   /* Vertical / Grouped Bar Chart */
   function renderBarChart(container, cfg) {
     if (!container) return;
-    const width = cfg.width || 520;
-    const height = cfg.height || 240;
-    const pad = { top: 20, right: 16, bottom: 38, left: 48 };
+    const width = cfg.width || 560;
+    const height = cfg.height || 275;
+    const pad = { top: 24, right: 18, bottom: 42, left: 54 };
     const plotW = width - pad.left - pad.right;
     const plotH = height - pad.top - pad.bottom;
 
@@ -172,22 +188,24 @@
     container.innerHTML = '';
     container.appendChild(svg);
 
+    let leg = null;
     if (series.length > 1 || cfg.showLegend) {
-      const leg = document.createElement('div');
+      leg = document.createElement('div');
       leg.className = 'chart-legend';
       series.forEach(s => {
         leg.innerHTML += `<span class="legend-item"><span class="legend-swatch" style="background:${s.color || 'var(--accent)'}"></span>${s.name}</span>`;
       });
       container.appendChild(leg);
     }
+    attachZoomBtn(container, cfg.title, svg, leg);
   }
 
   /* Multi-Series Line / Curve Chart */
   function renderLineChart(container, cfg) {
     if (!container) return;
-    const width = cfg.width || 540;
-    const height = cfg.height || 245;
-    const pad = { top: 18, right: 20, bottom: 38, left: 50 };
+    const width = cfg.width || 580;
+    const height = cfg.height || 285;
+    const pad = { top: 22, right: 22, bottom: 42, left: 54 };
     const plotW = width - pad.left - pad.right;
     const plotH = height - pad.top - pad.bottom;
 
@@ -343,11 +361,11 @@
       const path = createEl('path', {
         d, fill: 'none',
         stroke: color,
-        'stroke-width': s.width || 2.6,
+        'stroke-width': s.width || 3.0,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
         class: 'chart-line-path',
-        style: `filter:drop-shadow(0 0 5px ${color}55);`
+        style: `filter:drop-shadow(0 0 6px ${color}55);`
       });
       if (s.dashed) path.setAttribute('stroke-dasharray', '6 4');
       svg.appendChild(path);
@@ -356,26 +374,26 @@
       coords.forEach((c, pi) => {
         if (s.highlightIndex === pi) {
           svg.appendChild(createEl('circle', {
-            cx: c.x, cy: c.y, r: 8,
-            fill: 'none', stroke: color, 'stroke-width': 2,
+            cx: c.x, cy: c.y, r: 9,
+            fill: 'none', stroke: color, 'stroke-width': 2.2,
             class: 'mg-pulse-ring'
           }));
         }
         const dot = createEl('circle', {
-          cx: c.x, cy: c.y, r: s.highlightIndex === pi ? 5.2 : (cfg.pointRadius || 3.8),
+          cx: c.x, cy: c.y, r: s.highlightIndex === pi ? 6 : (cfg.pointRadius || 4.6),
           fill: color,
-          stroke: 'var(--bg-base)', 'stroke-width': 1.5,
+          stroke: 'var(--bg-base)', 'stroke-width': 1.6,
           class: 'chart-point',
           style: `color:${color}`
         });
         const tipHtml = `<strong>${s.name}</strong><br>${cfg.xTickUnit || 'x'}: ${fmtNum(c.rawX)}<br>${cfg.yTickUnit || 'y'}: <strong>${fmtNum(c.rawY)}</strong>`;
         dot.addEventListener('mouseenter', e => {
-          dot.setAttribute('r', 6.5);
+          dot.setAttribute('r', 7.2);
           showTooltip(e, tipHtml);
         });
         dot.addEventListener('mousemove', moveTooltip);
         dot.addEventListener('mouseleave', () => {
-          dot.setAttribute('r', s.highlightIndex === pi ? 5.2 : (cfg.pointRadius || 3.8));
+          dot.setAttribute('r', s.highlightIndex === pi ? 6 : (cfg.pointRadius || 4.6));
           hideTooltip();
         });
         svg.appendChild(dot);
@@ -402,14 +420,16 @@
       });
     }
 
+    let leg = null;
     if (series.length > 0 && cfg.showLegend !== false) {
-      const leg = document.createElement('div');
+      leg = document.createElement('div');
       leg.className = 'chart-legend';
       series.forEach(s => {
         leg.innerHTML += `<span class="legend-item"><span class="legend-swatch" style="background:${s.color || 'var(--accent)'}"></span>${s.name}</span>`;
       });
       container.appendChild(leg);
     }
+    attachZoomBtn(container, cfg.title, svg, leg);
   }
 
   window.LabCharts = { renderBarChart, renderLineChart };
