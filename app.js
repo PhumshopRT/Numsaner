@@ -6,6 +6,7 @@
   const slides = window.LabSlides || [];
   const total = slides.length;
   let currentIndex = 0;
+  let prevSection = null;
 
   const stage = document.getElementById('slide-stage');
   const progressBar = document.getElementById('progress-bar');
@@ -41,14 +42,28 @@
   }
 
   function renderSlide(index, direction = 'fade') {
+    const previousSlide = slides[currentIndex];
+    if (previousSlide && typeof previousSlide.unmount === 'function') {
+      previousSlide.unmount();
+    }
+
     const safeIdx = Math.max(0, Math.min(total - 1, index));
     currentIndex = safeIdx;
     const slide = slides[safeIdx];
 
     // Theme accent & progress
-    document.documentElement.setAttribute('data-accent', slide.accent || 'cyan');
+    const accent = slide.accent || 'cyan';
+    document.documentElement.setAttribute('data-accent', accent);
     const pct = ((safeIdx + 1) / total) * 100;
     progressBar.style.width = `${pct.toFixed(2)}%`;
+
+    if (window.LabMotion) {
+      window.LabMotion.setAccent(accent);
+      if (prevSection !== slide.section || direction !== 'fade') {
+        window.LabMotion.triggerBeamSweep();
+      }
+    }
+    prevSection = slide.section;
 
     // HUD updates
     hudSectionLabel.textContent = slide.sectionLabel || slide.section;
@@ -79,6 +94,11 @@
 
     if (typeof slide.mount === 'function') {
       slide.mount(inner);
+    }
+
+    if (window.LabMotion) {
+      window.LabMotion.animateCounters(inner);
+      window.LabMotion.attachCardMotion(inner);
     }
 
     // Update URL hash & Overview highlight
@@ -294,6 +314,7 @@
 
   // Initialize
   window.PresentationApp = { goTo, nextSlide, prevSlide, toggleOverview, toggleTheme };
+  if (window.LabMotion) window.LabMotion.initCanvas();
   const savedTheme = localStorage.getItem('rt_pres_theme') || 'dark';
   applyTheme(savedTheme);
   buildOverview();

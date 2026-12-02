@@ -151,7 +151,7 @@ html, body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Radiographic Millimeter Grid & Ambient Glows */
+/* Radiographic Millimeter Grid, Motion Canvas & Ambient Glows */
 .bg-grid {
   position: fixed;
   inset: 0;
@@ -164,6 +164,49 @@ html, body {
     linear-gradient(to bottom, var(--grid-sub) 1px, transparent 1px);
   background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
 }
+
+.motion-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.beam-sweep {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: -35%;
+  width: 32%;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.14), rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-18deg);
+}
+.beam-sweep.active {
+  animation: beamSweepAnim 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes beamSweepAnim {
+  0%   { left: -35%; opacity: 0; }
+  25%  { opacity: 1; }
+  100% { left: 115%; opacity: 0; }
+}
+
+.stage-reticle {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 9;
+  border-color: rgba(var(--accent-rgb), 0.38);
+  border-style: solid;
+  transition: border-color 0.4s ease;
+}
+.reticle-tl { top: 68px; left: 16px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+.reticle-tr { top: 68px; right: 16px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+.reticle-bl { bottom: 68px; left: 16px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+.reticle-br { bottom: 68px; right: 16px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
 
 .bg-orb {
   position: fixed;
@@ -399,33 +442,36 @@ kbd {
   border-radius: 999px;
 }
 
-/* Slide Motion Transitions */
+/* 3D Perspective Slide Motion Transitions */
+.slide-stage {
+  perspective: 1450px;
+}
 @keyframes slideInRight {
-  from { opacity: 0; transform: translate3d(44px, 0, 0) scale(0.985); filter: blur(4px); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(68px, 0, -40px) rotateY(-4deg) scale(0.975); filter: blur(5px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: blur(0); }
 }
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translate3d(-44px, 0, 0) scale(0.985); filter: blur(4px); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+  from { opacity: 0; transform: translate3d(-68px, 0, -40px) rotateY(4deg) scale(0.975); filter: blur(5px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) rotateY(0deg) scale(1); filter: blur(0); }
 }
 @keyframes slideFade {
-  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.985); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, 18px, -20px) scale(0.98); filter: blur(3px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
 }
 
-.slide-frame.anim-next { animation: slideInRight 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.slide-frame.anim-prev { animation: slideInLeft 0.44s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.slide-frame.anim-fade { animation: slideFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.slide-frame.anim-next { animation: slideInRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide-frame.anim-prev { animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.slide-frame.anim-fade { animation: slideFade 0.44s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 /* Staggered Reveal Choreography */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  animation: revealUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translateY(16px) scale(0.99);
+  animation: revealUp 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: calc(var(--d, 0) * 65ms + 90ms);
 }
 @keyframes revealUp {
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 /* Bottom Navigation Dock */
@@ -583,8 +629,10 @@ kbd {
 .grid-asymmetric-wide { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 16px; align-items: start; }
 .grid-asymmetric-chart { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 16px; align-items: start; }
 
-/* Glass Cards */
+/* Glass Cards with Tactile Specular Sheen */
 .card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-card);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -592,11 +640,22 @@ kbd {
   border-radius: var(--radius-lg);
   padding: 14px 16px;
   box-shadow: var(--shadow-card);
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.11), transparent 65%);
+  transition: opacity 0.28s ease;
 }
 .card:hover {
-  border-color: rgba(var(--accent-rgb), 0.32);
+  border-color: rgba(var(--accent-rgb), 0.38);
+  transform: translateY(-1px);
 }
+.card:hover::before { opacity: 1; }
 .card-title {
   margin: 0 0 8px;
   font-family: var(--font-display);
@@ -609,8 +668,8 @@ kbd {
   gap: 8px;
 }
 .card-accent {
-  border-color: rgba(var(--accent-rgb), 0.4);
-  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.11), var(--bg-card) 55%);
+  border-color: rgba(var(--accent-rgb), 0.42);
+  background: linear-gradient(155deg, rgba(var(--accent-rgb), 0.13), var(--bg-card) 58%);
 }
 
 /* Badges & Tags */
@@ -627,12 +686,14 @@ kbd {
   color: var(--accent);
   border: 1px solid rgba(var(--accent-rgb), 0.28);
 }
-.badge-green { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
-.badge-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
-.badge-rose  { background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
-[data-theme="light"] .badge-green { color: #047857; }
-[data-theme="light"] .badge-amber { color: #b45309; }
-[data-theme="light"] .badge-rose  { color: #be123c; }
+.badge-green  { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+.badge-amber  { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border-color: rgba(245, 158, 11, 0.35); }
+.badge-violet { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.38); }
+.badge-rose   { background: rgba(244, 63, 94, 0.15); color: #fb7185; border-color: rgba(244, 63, 94, 0.35); }
+[data-theme="light"] .badge-green  { color: #047857; }
+[data-theme="light"] .badge-amber  { color: #b45309; }
+[data-theme="light"] .badge-violet { color: #6d28d9; }
+[data-theme="light"] .badge-rose   { color: #be123c; }
 
 /* Formula Pill / Equation Bar */
 .formula-strip {
@@ -1158,4 +1219,94 @@ th.num { text-align: right; }
   .slide-stage { padding: 4px 10px; }
   .section-jumps { display: none; }
   .grid-4, .concept-grid, .timeline-bar { grid-template-columns: 1fr; }
+}
+
+
+/* ==========================================================================
+   Cinema-Grade Motion Graphics Components & SVG Keyframes
+   ========================================================================== */
+
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.hero-title-kinetic {
+  background: linear-gradient(120deg, var(--text-primary) 20%, var(--accent) 52%, var(--accent-2) 82%, var(--text-primary));
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 7s linear infinite;
+}
+@keyframes textShimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+.hero-motion-box {
+  background: var(--bg-inset);
+  border: 1px solid rgba(var(--accent-rgb), 0.34);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: inset 0 0 28px rgba(var(--accent-rgb), 0.12);
+}
+
+/* SVG Motion Keyframes */
+.mg-photon-1 { animation: mgPhotonTravel 2.4s linear infinite; }
+.mg-photon-2 { animation: mgPhotonTravel 2.4s linear infinite 0.8s; }
+.mg-photon-3 { animation: mgPhotonTravel 2.4s linear infinite 1.6s; }
+@keyframes mgPhotonTravel {
+  0%   { transform: translateX(0); opacity: 0; }
+  12%  { opacity: 1; }
+  85%  { opacity: 0.95; }
+  100% { transform: translateX(188px); opacity: 0; }
+}
+
+.mg-photon-absorb { animation: mgPhotonAbsorb 2.4s linear infinite 0.4s; }
+@keyframes mgPhotonAbsorb {
+  0%   { transform: translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  62%  { transform: translateX(118px); opacity: 1; }
+  75%  { transform: translateX(122px) scale(1.7); opacity: 0; }
+  100% { transform: translateX(122px); opacity: 0; }
+}
+
+.mg-electron { animation: mgElectronEject 2.2s ease-out infinite; }
+@keyframes mgElectronEject {
+  0%, 35% { transform: translate(0, 0); opacity: 0; }
+  45%     { opacity: 1; }
+  90%     { transform: translate(20px, -11px); opacity: 0.9; }
+  100%    { transform: translate(22px, -12px); opacity: 0; }
+}
+
+.mg-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mgPulseRing 2s ease-out infinite;
+}
+@keyframes mgPulseRing {
+  0%   { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+
+.mg-decay-bar {
+  transform-origin: left center;
+  animation: mgBarGrowX 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mgBarGrowX {
+  from { transform: scaleX(0); opacity: 0.35; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+.lightbox-backlit {
+  background: radial-gradient(circle at 50% 45%, rgba(226, 232, 240, 0.16), #070b12 78%);
+  border: 2px solid rgba(var(--accent-rgb), 0.4);
+  box-shadow: 0 0 28px rgba(var(--accent-rgb), 0.16), inset 0 0 34px rgba(255, 255, 255, 0.09);
+}
+
+@media (max-width: 1024px) {
+  .hero-split { grid-template-columns: 1fr; }
 }

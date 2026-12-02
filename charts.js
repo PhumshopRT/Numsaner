@@ -316,39 +316,66 @@
       }
     }
 
-    // Draw Lines & Points
+    // Draw Area Gradients, Lines & Points
+    const defs = createEl('defs');
+    svg.appendChild(defs);
+    const uid = Math.random().toString(36).slice(2, 8);
     const animatedPaths = [];
+
     series.forEach((s, si) => {
       const coords = s.points.map(p => ({ x: mapX(p.x), y: mapY(p.y), rawX: p.x, rawY: p.y }));
       const d = buildPathD(coords, cfg.smooth !== false);
+      const color = s.color || 'var(--accent)';
+
+      // Soft gradient area under curve
+      if (coords.length >= 2 && cfg.areaFill !== false && (series.length <= 2 || s.area)) {
+        const gradId = `cg-${uid}-${si}`;
+        const lg = createEl('linearGradient', { id: gradId, x1: '0%', y1: '0%', x2: '0%', y2: '100%' });
+        lg.appendChild(createEl('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': series.length === 1 ? '0.26' : '0.14' }));
+        lg.appendChild(createEl('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '0.0' }));
+        defs.appendChild(lg);
+
+        const baseY = mapY(Math.max(yMin, Math.min(yMax, 0)));
+        const areaD = `${d} L ${coords[coords.length - 1].x.toFixed(2)} ${baseY.toFixed(2)} L ${coords[0].x.toFixed(2)} ${baseY.toFixed(2)} Z`;
+        svg.appendChild(createEl('path', { d: areaD, fill: `url(#${gradId})`, stroke: 'none' }));
+      }
+
       const path = createEl('path', {
         d, fill: 'none',
-        stroke: s.color || 'var(--accent)',
-        'stroke-width': s.width || 2.5,
+        stroke: color,
+        'stroke-width': s.width || 2.6,
         'stroke-linecap': 'round',
         'stroke-linejoin': 'round',
-        class: 'chart-line-path'
+        class: 'chart-line-path',
+        style: `filter:drop-shadow(0 0 5px ${color}55);`
       });
       if (s.dashed) path.setAttribute('stroke-dasharray', '6 4');
       svg.appendChild(path);
       if (!s.dashed && !cfg.noAnimate) animatedPaths.push({ path, delay: si * 110 });
 
-      coords.forEach(c => {
+      coords.forEach((c, pi) => {
+        if (s.highlightIndex === pi) {
+          svg.appendChild(createEl('circle', {
+            cx: c.x, cy: c.y, r: 8,
+            fill: 'none', stroke: color, 'stroke-width': 2,
+            class: 'mg-pulse-ring'
+          }));
+        }
         const dot = createEl('circle', {
-          cx: c.x, cy: c.y, r: cfg.pointRadius || 3.8,
-          fill: s.color || 'var(--accent)',
+          cx: c.x, cy: c.y, r: s.highlightIndex === pi ? 5.2 : (cfg.pointRadius || 3.8),
+          fill: color,
           stroke: 'var(--bg-base)', 'stroke-width': 1.5,
           class: 'chart-point',
-          style: `color:${s.color || 'var(--accent)'}`
+          style: `color:${color}`
         });
         const tipHtml = `<strong>${s.name}</strong><br>${cfg.xTickUnit || 'x'}: ${fmtNum(c.rawX)}<br>${cfg.yTickUnit || 'y'}: <strong>${fmtNum(c.rawY)}</strong>`;
         dot.addEventListener('mouseenter', e => {
-          dot.setAttribute('r', 6);
+          dot.setAttribute('r', 6.5);
           showTooltip(e, tipHtml);
         });
         dot.addEventListener('mousemove', moveTooltip);
         dot.addEventListener('mouseleave', () => {
-          dot.setAttribute('r', cfg.pointRadius || 3.8);
+          dot.setAttribute('r', s.highlightIndex === pi ? 5.2 : (cfg.pointRadius || 3.8));
           hideTooltip();
         });
         svg.appendChild(dot);

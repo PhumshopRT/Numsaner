@@ -169,8 +169,8 @@ window.LAB_DATA = {
       { material: 'Bone', mu: 0.50, intensity: 82.08 }
     ],
     pairs: [
-      { pair: 'Fat–Soft tissue', diff: 104.49, contrast: 22.12, rank: 4 },
       { pair: 'Air–Soft tissue', diff: 627.13, contrast: 63.03, rank: 3 },
+      { pair: 'Fat–Soft tissue', diff: 104.49, contrast: 22.12, rank: 4 },
       { pair: 'Soft tissue–Bone', diff: 285.79, contrast: 77.69, rank: 2 },
       { pair: 'Air–Bone', diff: 912.93, contrast: 91.75, rank: 1 }
     ],
@@ -453,16 +453,16 @@ window.LAB_DATA = {
         title: 'Attenuation',
         th: 'การลดทอนรังสี',
         sub: 'μ • Transmission • HVL',
-        eq: 'I = I₀e^(−μx) | %T = 100 I/I₀ | HVL = ln(2)/μ',
+        eq: 'I = I₀e^(−μx) | %T = 100 I/I₀ | μ = ln(I₀/I)/x',
         detail: 'ความเข้มรังสีลดลงแบบ exponential ตามสัมประสิทธิ์การลดทอนเชิงเส้น (μ) และความหนา (x) ของแต่ละเนื้อเยื่อ'
       },
       {
         num: '04',
         title: 'Remnant Radiation',
         th: 'รังสีที่เหลือหลังผ่านวัตถุ',
-        sub: 'Primary + Scattered radiation → Receptor',
+        sub: 'Transmitted primary radiation • Scattered radiation • Radiation reaching the image receptor',
         eq: 'Itotal = Iprimary + Iscatter',
-        detail: 'รังสีที่ทะลุผ่านผู้ป่วยไปถึงตัวรับภาพ ประกอบด้วยรังสีปฐมภูมิที่ให้ข้อมูลโครงสร้าง และรังสีกระเจิงที่ลด Contrast'
+        detail: 'รังสีที่ทะลุผ่านผู้ป่วยไปถึงตัวรับภาพ ประกอบด้วย Transmitted primary radiation, Scattered radiation และ Radiation reaching the image receptor'
       },
       {
         num: '05',
@@ -501,6 +501,23 @@ window.LAB_DATA = {
     conclusion: {
       objective:
         'เพื่อศึกษาหลักการสร้างภาพทางรังสีเอกซ์ ตั้งแต่คุณสมบัติของวัสดุ การลดทอนและการส่งผ่านรังสี ความแตกต่างของ Subject contrast การตอบสนองของฟิล์ม ตลอดจนปัจจัยที่ส่งผลต่อคุณภาพภาพรังสี ได้แก่ Scatter Radiation และ Image Noise รวมถึงการประเมินคุณภาพร่วมกับปริมาณรังสีที่ผู้ป่วยได้รับ',
+      keyResults: [
+        {
+          id: 'A',
+          title: 'A. X-ray Attenuation',
+          body: 'วัสดุแต่ละชนิดมีคุณสมบัติในการลดทอนรังสีแตกต่างกัน โดยขึ้นอยู่กับองค์ประกอบ เลขอะตอมประสิทธิผล ความหนาแน่น และพลังงานรังสี เมื่อความหนาของวัสดุเพิ่มขึ้น ความเข้มรังสีที่ส่งผ่านจะลดลง และค่า HVL มีความสัมพันธ์ผกผันกับค่า Linear Attenuation Coefficient (μ)'
+        },
+        {
+          id: 'B',
+          title: 'B. Material Intensity & Subject Contrast',
+          body: 'ความเข้มรังสีที่ผ่านวัสดุแตกต่างกัน ส่งผลต่อความแตกต่างของสัญญาณระหว่างวัสดุ โดย Air มี Transmitted Intensity สูงที่สุด ขณะที่ Bone ต่ำที่สุด คู่ Air–Bone มี Contrast สูงที่สุด ส่วน Fat–Soft tissue ต่ำที่สุด'
+        },
+        {
+          id: 'C–E',
+          title: 'Effect of kVp on Contrast & Optimization',
+          body: 'เมื่อ kVp เพิ่มขึ้น ค่า Contrast มีแนวโน้มลดลง ตามข้อมูลการทดลองพิจารณา CNR ร่วมกับปริมาณรังสี โดย FOM เป็นตัวชี้วัดที่ช่วยเปรียบเทียบประสิทธิภาพของ Protocol ภายใต้เกณฑ์การทดลองที่กำหนด'
+        }
+      ],
       discussion:
         'จากผลการทดลองพบว่า คุณสมบัติของวัสดุและการลดทอนรังสีมีความสัมพันธ์โดยตรงกับปริมาณรังสีที่ผ่านไปยังตัวรับภาพ และเป็นพื้นฐานของการเกิด Subject Contrast ขณะที่ Scatter Radiation ทำให้เกิดสัญญาณรบกวนและลดความแตกต่างของ Contrast ส่วนการตอบสนองของฟิล์มและปริมาณ Noise มีผลต่อความสามารถในการแสดงรายละเอียดของภาพ ดังนั้นคุณภาพภาพรังสีจึงไม่ได้ขึ้นอยู่กับปัจจัยใดปัจจัยหนึ่ง แต่เกิดจากความสัมพันธ์ของหลายองค์ประกอบร่วมกัน',
       clinicalApps: [

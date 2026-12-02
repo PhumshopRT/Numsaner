@@ -10,10 +10,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background Layers -->
+  <!-- Ambient Motion Graphics Layers -->
   <div class="bg-grid" aria-hidden="true"></div>
+  <canvas id="motion-canvas" class="motion-canvas" aria-hidden="true"></canvas>
+  <div id="beam-sweep" class="beam-sweep" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="stage-reticle reticle-tl" aria-hidden="true"></div>
+  <div class="stage-reticle reticle-tr" aria-hidden="true"></div>
+  <div class="stage-reticle reticle-bl" aria-hidden="true"></div>
+  <div class="stage-reticle reticle-br" aria-hidden="true"></div>
 
   <!-- Top Ultra-Thin Progress Bar -->
   <div class="progress-track" aria-hidden="true">
@@ -117,6 +123,7 @@
   <!-- Modular Non-Module Scripts (Works cleanly over file:// and http://) -->
   <script defer src="data.js"></script>
   <script defer src="charts.js"></script>
+  <script defer src="motion.js"></script>
   <script defer src="slides.js"></script>
   <script defer src="app.js"></script>
 </body>

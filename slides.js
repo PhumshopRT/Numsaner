@@ -42,15 +42,50 @@
         const teamColors = { cyan: '#38bdf8', amber: '#f59e0b', violet: '#a78bfa', emerald: '#34d399' };
         return `
           <div class="hero-banner reveal" style="--d:0">
-            <div class="slide-kicker">${D.meta.course}</div>
-            <h1 class="hero-title">${D.meta.title}</h1>
-            <p class="slide-subtitle" style="font-size:0.98rem;color:var(--text-secondary)">${D.meta.subtitleTh}</p>
-            <div class="hero-meta">
-              <span class="meta-chip">📅 วันที่ ${D.meta.date}</span>
-              <span class="meta-chip">👥 ${D.meta.membersCount}</span>
-              <span class="meta-chip">⏱️ ${D.meta.duration}</span>
-              <span class="meta-chip">🎯 ${D.meta.totalScore}</span>
-              <span class="meta-chip" style="border-color:rgba(var(--accent-rgb),0.45);color:var(--accent)">🎤 ${D.meta.presentationNote}</span>
+            <div class="hero-split">
+              <div>
+                <div class="slide-kicker">${D.meta.course}</div>
+                <h1 class="hero-title hero-title-kinetic">${D.meta.title}</h1>
+                <p class="slide-subtitle" style="font-size:0.98rem;color:var(--text-secondary)">${D.meta.subtitleTh}</p>
+                <div class="hero-meta">
+                  <span class="meta-chip">📅 วันที่ ${D.meta.date}</span>
+                  <span class="meta-chip">👥 ${D.meta.membersCount}</span>
+                  <span class="meta-chip">⏱️ ${D.meta.duration}</span>
+                  <span class="meta-chip">🎯 ${D.meta.totalScore}</span>
+                  <span class="meta-chip" style="border-color:rgba(var(--accent-rgb),0.45);color:var(--accent)">🎤 ${D.meta.presentationNote}</span>
+                </div>
+              </div>
+              <div class="hero-motion-box">
+                <svg viewBox="0 0 280 142" width="100%" role="img" aria-label="Animated X-Ray Beam Attenuation Motion Graphic">
+                  <text x="8" y="13" fill="#94a3b8" font-size="9" font-family="monospace">X-RAY TUBE → TISSUE → RECEPTOR</text>
+                  <!-- X-Ray Source -->
+                  <rect x="8" y="34" width="26" height="78" rx="6" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.6"/>
+                  <circle cx="21" cy="73" r="5" fill="#38bdf8"/>
+                  <circle cx="21" cy="73" r="7" fill="none" stroke="#38bdf8" stroke-width="1.4" class="mg-pulse-ring"/>
+                  <!-- Tissue Layers -->
+                  <rect x="108" y="28" width="52" height="24" rx="4" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.2"/>
+                  <text x="134" y="43" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">FAT μ=0.15</text>
+                  <rect x="108" y="59" width="52" height="24" rx="4" fill="rgba(244,63,94,0.16)" stroke="#fb7185" stroke-width="1.2"/>
+                  <text x="134" y="74" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">SOFT 0.20</text>
+                  <rect x="108" y="90" width="52" height="24" rx="4" fill="rgba(163,230,53,0.18)" stroke="#84cc16" stroke-width="1.4"/>
+                  <text x="134" y="105" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">BONE 0.50</text>
+                  <!-- Receptor -->
+                  <rect x="234" y="26" width="12" height="92" rx="3" fill="rgba(167,139,250,0.28)" stroke="#a78bfa" stroke-width="1.5"/>
+                  <text x="252" y="42" fill="#38bdf8" font-size="8" font-family="monospace">47%</text>
+                  <text x="252" y="74" fill="#fb7185" font-size="8" font-family="monospace">37%</text>
+                  <text x="252" y="105" fill="#a3e635" font-size="8" font-family="monospace">8%</text>
+                  <!-- Photon Beams -->
+                  <line x1="36" y1="40" x2="232" y2="40" stroke="rgba(56,189,248,0.25)" stroke-dasharray="4 3"/>
+                  <line x1="36" y1="71" x2="232" y2="71" stroke="rgba(251,113,133,0.25)" stroke-dasharray="4 3"/>
+                  <line x1="36" y1="102" x2="232" y2="102" stroke="rgba(163,230,53,0.25)" stroke-dasharray="4 3"/>
+                  <!-- Traveling Photons -->
+                  <circle cx="42" cy="40" r="3.2" fill="#38bdf8" class="mg-photon-1"/>
+                  <circle cx="42" cy="40" r="2.6" fill="#22d3ee" class="mg-photon-3"/>
+                  <circle cx="42" cy="71" r="3" fill="#fb7185" class="mg-photon-2"/>
+                  <circle cx="42" cy="102" r="3" fill="#a3e635" class="mg-photon-absorb"/>
+                  <text x="140" y="133" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">x = 5 cm · Differential Attenuation</text>
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -102,7 +137,7 @@
       accent: 'cyan',
       title: 'Member Record & Instructions',
       render() {
-        const badgeClass = { A: '', B: 'badge-amber', C: '', D: 'badge-green' };
+        const badgeClass = { A: '', B: 'badge-amber', C: 'badge-violet', D: 'badge-green' };
         return `
           ${header('Overview · Roster', 'Member Record &amp; Instructions', 'รายชื่อสมาชิกทั้งหมด 15 คน แบ่งความรับผิดชอบออกเป็น 4 ทีม (Team A–D)', 'PDF Page 2')}
           <div class="grid-asymmetric-wide">
@@ -252,9 +287,9 @@
       title: 'Photoelectric Absorption, AgBr & BaSO₄',
       render() {
         const icons = [
-          `<svg viewBox="0 0 64 40" width="54" height="34"><circle cx="32" cy="20" r="7" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.8"/><circle cx="32" cy="20" r="14" fill="none" stroke="#94a3b8" stroke-dasharray="3 2"/><path d="M4 12 L24 18" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><path d="M38 15 L58 6" stroke="#34d399" stroke-width="2" stroke-linecap="round"/><circle cx="58" cy="6" r="2.5" fill="#34d399"/></svg>`,
-          `<svg viewBox="0 0 64 40" width="54" height="34"><rect x="6" y="8" width="52" height="24" rx="4" fill="rgba(167,139,250,0.18)" stroke="#a78bfa" stroke-width="1.6"/><circle cx="20" cy="20" r="4" fill="#cbd5e1"/><circle cx="32" cy="20" r="4.5" fill="#f8fafc"/><circle cx="44" cy="20" r="4" fill="#cbd5e1"/></svg>`,
-          `<svg viewBox="0 0 64 40" width="54" height="34"><path d="M12 10 Q32 4 52 10 L48 30 Q32 36 16 30 Z" fill="rgba(56,189,248,0.25)" stroke="#38bdf8" stroke-width="1.8"/><text x="32" y="23" text-anchor="middle" fill="#e2e8f0" font-size="10" font-family="monospace" font-weight="700">BaSO4</text></svg>`
+          `<svg viewBox="0 0 72 42" width="62" height="36"><circle cx="34" cy="21" r="6" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="1.8"/><circle cx="34" cy="21" r="14" fill="none" stroke="#94a3b8" stroke-dasharray="3 2"/><circle cx="24" cy="21" r="2.8" fill="#34d399" class="mg-electron"/><path d="M4 13 L26 20" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/></svg>`,
+          `<svg viewBox="0 0 72 42" width="62" height="36"><rect x="6" y="8" width="60" height="26" rx="5" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" stroke-width="1.6"/><circle cx="22" cy="21" r="4" fill="#cbd5e1"/><circle cx="36" cy="21" r="4.5" fill="#f8fafc"/><circle cx="36" cy="21" r="5" fill="none" stroke="#a78bfa" stroke-width="1.5" class="mg-pulse-ring"/><circle cx="50" cy="21" r="4" fill="#cbd5e1"/></svg>`,
+          `<svg viewBox="0 0 72 42" width="62" height="36"><path d="M16 10 Q36 4 58 10 L54 32 Q36 38 20 32 Z" fill="rgba(56,189,248,0.24)" stroke="#38bdf8" stroke-width="1.8"/><circle cx="8" cy="21" r="2.5" fill="#fbbf24" class="mg-photon-absorb"/><text x="37" y="24" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace" font-weight="700">BaSO4</text></svg>`
         ];
         return `
           ${header('Team A · Clinical Mechanism', 'อภิปราย Photoelectric Absorption, AgBr และ BaSO₄', 'เชื่อมโยงค่า Zeff สูงกับการสร้างความต่างของภาพรังสี การรับภาพบนฟิล์ม และสารทึบรังสี', 'PDF Page 4')}
@@ -503,6 +538,9 @@
                     </tbody>
                   </table>
                 </div>
+                <p style="margin:8px 0 0;font-size:0.77rem;color:var(--text-secondary);line-height:1.45;">
+                  ค่า Graphical HVL ได้จากการอ่านกราฟ A2 ที่ transmission = 50% ซึ่งตรงกับค่าที่คำนวณจากสมการ เนื่องจากเป็น attenuation แบบ exponential
+                </p>
               </div>
 
               <div class="card reveal" style="--d:3">
@@ -511,14 +549,14 @@
                   <table class="data-table compact">
                     <thead><tr><th>HVLs (n)</th><th class="num">Intensity (units)</th><th class="num">Transmission (%)</th><th>Decay Visual</th></tr></thead>
                     <tbody>
-                      ${D.teamA.multipleHvls.map(r => `
+                      ${D.teamA.multipleHvls.map((r, idx) => `
                         <tr>
                           <td><strong>${r.n}</strong></td>
                           <td class="num">${r.intensity}</td>
                           <td class="num">${r.transmission}%</td>
                           <td style="width:36%;">
                             <div style="height:8px;border-radius:99px;background:rgba(148,163,184,0.18);overflow:hidden;">
-                              <div style="height:100%;width:${r.transmission}%;background:var(--accent);"></div>
+                              <div class="mg-decay-bar" style="height:100%;width:${r.transmission}%;background:var(--accent);animation-delay:${idx * 90 + 180}ms;"></div>
                             </div>
                           </td>
                         </tr>
@@ -572,9 +610,9 @@
                   </div>
                   <div class="table-wrap">
                     <table class="data-table compact">
-                      <thead><tr><th>Pair</th><th class="num">ΔI</th><th class="num">Cs (%)</th></tr></thead>
+                      <thead><tr><th>Pair</th><th class="num">ΔI</th><th class="num">Cs (%)</th><th class="num">Rank</th></tr></thead>
                       <tbody>
-                        ${D.teamB.pairs.map(p => `<tr class="${p.rank === 1 ? 'row-highlight' : ''}"><td>${p.pair}</td><td class="num">${p.diff.toFixed(2)}</td><td class="num"><strong>${p.contrast}%</strong></td></tr>`).join('')}
+                        ${D.teamB.pairs.map(p => `<tr class="${p.rank === 1 ? 'row-highlight' : ''}"><td>${p.pair}</td><td class="num">${p.diff.toFixed(2)}</td><td class="num"><strong>${p.contrast}%</strong></td><td class="num">#${p.rank}</td></tr>`).join('')}
                       </tbody>
                     </table>
                   </div>
@@ -674,12 +712,13 @@
                           <td><strong>${r.scatter}</strong></td>
                           <td class="num">${r.softTotal}</td>
                           <td class="num">${r.boneTotal}</td>
-                          <td class="num"><strong>${r.contrast.toFixed(1)}%</strong></td>
+                          <td class="num"><strong>${r.exact.toFixed(1)}%</strong></td>
                         </tr>
                       `).join('')}
                     </tbody>
                   </table>
                 </div>
+                <div style="font-size:0.71rem;color:var(--text-dim);margin-top:5px;">หมายเหตุ: ที่ Scatter = 100 จากสูตร 400/700 ได้ 57.14% (ในตาราง PDF พิมพ์ 57.7)</div>
               </div>
             </div>
 
@@ -872,9 +911,9 @@
                   <div class="card-title"><span>Regions A–G (L₀ = 1000)</span></div>
                   <div class="table-wrap">
                     <table class="data-table compact">
-                      <thead><tr><th>Reg</th><th class="num">Lt</th><th class="num">OD</th></tr></thead>
+                      <thead><tr><th>Reg</th><th class="num">L₀</th><th class="num">Lt</th><th class="num">OD</th></tr></thead>
                       <tbody>
-                        ${D.teamC.odRegions.map(r => `<tr><td><strong>${r.region}</strong></td><td class="num">${r.lt}</td><td class="num"><strong>${r.od.toFixed(3)}</strong></td></tr>`).join('')}
+                        ${D.teamC.odRegions.map(r => `<tr><td><strong>${r.region}</strong></td><td class="num">${r.l0}</td><td class="num">${r.lt}</td><td class="num"><strong>${r.od.toFixed(3)}</strong></td></tr>`).join('')}
                       </tbody>
                     </table>
                   </div>
@@ -1395,8 +1434,8 @@
               </div>
 
               <div class="card reveal" style="--d:3">
-                <div class="card-title"><span>Simulated X-Ray Film Lightbox (ระดับความดำบนฟิล์ม)</span><span class="badge">Visual Compare</span></div>
-                <div class="lightbox-frame">
+                <div class="card-title"><span>Simulated X-Ray Film Lightbox (ระดับความดำบนฟิล์ม)</span><span class="badge">Backlit Viewbox</span></div>
+                <div class="lightbox-frame lightbox-backlit">
                   <div class="film-swatch-grid" style="margin-bottom:6px;">
                     <div></div>
                     <div style="text-align:center;font-size:0.74rem;color:#94a3b8;font-weight:600;">Fat</div>
@@ -1463,12 +1502,14 @@
               <div class="card-title"><span>ตารางเปรียบเทียบ Protocol P1–P5</span><span class="badge badge-green">Optimal: P4</span></div>
               <div class="table-wrap">
                 <table class="data-table compact">
-                  <thead><tr><th>Proto</th><th class="num">mAs</th><th class="num">BG SD</th><th class="num">Rel. Dose</th><th class="num">Noise</th><th class="num">SNR</th><th class="num">CNR</th><th class="num">FOM</th></tr></thead>
+                  <thead><tr><th>Proto</th><th class="num">mAs</th><th class="num">Obj</th><th class="num">BG</th><th class="num">SD</th><th class="num">Dose</th><th class="num">Noise</th><th class="num">SNR</th><th class="num">CNR</th><th class="num">FOM</th></tr></thead>
                   <tbody>
                     ${D.partE.case2Protocols.map(r => `
                       <tr class="${r.winner ? 'row-highlight' : ''}">
                         <td><strong>${r.p}</strong> ${r.winner ? '★' : ''}</td>
                         <td class="num">${r.mas}</td>
+                        <td class="num">${r.obj}</td>
+                        <td class="num">${r.bg}</td>
                         <td class="num">${r.sd}</td>
                         <td class="num">${r.relDose}</td>
                         <td class="num">${r.noise}%</td>
@@ -1518,7 +1559,7 @@
           title: 'Relative Dose vs CNR', xLabel: 'Relative dose', yLabel: 'CNR', height: 175, showLegend: false,
           xMin: 0, xMax: 8.5, yMin: 0, yMax: 4.5,
           hLine: { y: 2.5, label: 'Min CNR = 2.5', color: '#fb7185' },
-          series: [{ name: 'CNR', color: '#60a5fa', points: rows.map(r => ({ x: r.relDose, y: r.cnr })) }]
+          series: [{ name: 'CNR', color: '#60a5fa', highlightIndex: 3, points: rows.map(r => ({ x: r.relDose, y: r.cnr })) }]
         });
         C.renderLineChart(root.querySelector('#chart-e2-fom'), {
           title: 'mAs vs FOM (Constant)', xLabel: 'mAs', yLabel: 'FOM', height: 175, showLegend: false,
@@ -1540,11 +1581,14 @@
       render() {
         return `
           ${header('Part F–H · Synthesis & Assessment', 'Concept Map: จากคุณสมบัติวัสดุสู่ Dose Optimization', 'คลิกที่แต่ละ Node หรือกดปุ่ม Step-by-Step เพื่อไล่ความสัมพันธ์ทั้ง 8 ขั้นตอน', 'PDF Page 21')}
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;" class="reveal" style="--d:1">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;" class="reveal" style="--d:1">
             <div style="font-size:0.82rem;color:var(--text-muted)">
               01 Material → 02 Interaction → 03 Attenuation → 04 Remnant → 05 Film / 06 Statistics → 07 Image Quality → 08 Dose Optimization
             </div>
-            <button id="cm-step-btn" type="button" class="seg-btn active">▶ Step Spotlight (01 → 08)</button>
+            <div style="display:flex;gap:8px;">
+              <button id="cm-auto-btn" type="button" class="seg-btn">▶ Auto-Play Flow</button>
+              <button id="cm-step-btn" type="button" class="seg-btn active">Step Spotlight (01 → 08)</button>
+            </div>
           </div>
 
           <div class="concept-grid reveal" style="--d:2" id="cm-grid">
@@ -1570,7 +1614,9 @@
         const titleEl = root.querySelector('#cm-detail-title');
         const bodyEl = root.querySelector('#cm-detail-body');
         const stepBtn = root.querySelector('#cm-step-btn');
+        const autoBtn = root.querySelector('#cm-auto-btn');
         let current = 0;
+        let autoTimer = null;
 
         const select = idx => {
           current = idx % D.synthesis.conceptNodes.length;
@@ -1580,8 +1626,32 @@
           bodyEl.textContent = data.detail;
         };
 
-        nodes.forEach(n => n.addEventListener('click', () => select(Number(n.dataset.cmIdx))));
-        stepBtn.addEventListener('click', () => select(current + 1));
+        const stopAuto = () => {
+          if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+          }
+          autoBtn.classList.remove('active');
+          autoBtn.textContent = '▶ Auto-Play Flow';
+        };
+
+        autoBtn.addEventListener('click', () => {
+          if (autoTimer) {
+            stopAuto();
+          } else {
+            autoBtn.classList.add('active');
+            autoBtn.textContent = '⏸ Pause Flow';
+            autoTimer = setInterval(() => select(current + 1), 1600);
+          }
+        });
+
+        nodes.forEach(n => n.addEventListener('click', () => { stopAuto(); select(Number(n.dataset.cmIdx)); }));
+        stepBtn.addEventListener('click', () => { stopAuto(); select(current + 1); });
+
+        this._stopAuto = stopAuto;
+      },
+      unmount() {
+        if (this._stopAuto) this._stopAuto();
       }
     },
 
@@ -1597,25 +1667,37 @@
       render() {
         const c = D.synthesis.conclusion;
         return `
-          ${header('Part F–H · Group Summary', 'Group Conclusion: สรุปผลการทดลองและการประยุกต์ทางคลินิก', 'สังเคราะห์องค์ความรู้ทั้ง 4 ทีมและ Part E สู่การปฏิบัติงานทางรังสีเทคนิค', 'PDF Page 22')}
-          <div class="grid-2" style="margin-bottom:12px;">
+          ${header('Part F–H · Group Summary', 'Group Conclusion: สรุปผลการทดลองและการประยุกต์ทางคลินิก', 'สังเคราะห์องค์ความรู้ทั้ง 4 ทีมและ Part E ครบทั้ง 4 หัวข้อตามใบงาน', 'PDF Page 22')}
+          <div class="grid-2" style="margin-bottom:10px;">
             <div class="card reveal" style="--d:1">
               <div class="card-title"><span>1. วัตถุประสงค์ของการศึกษา</span><span class="badge">Objective</span></div>
-              <p style="margin:0;font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${c.objective}</p>
+              <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-secondary)">${c.objective}</p>
             </div>
             <div class="card reveal" style="--d:2">
               <div class="card-title"><span>3. การอภิปรายและวิเคราะห์ผล</span><span class="badge">Synthesis</span></div>
-              <p style="margin:0;font-size:0.84rem;line-height:1.6;color:var(--text-secondary)">${c.discussion}</p>
+              <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-secondary)">${c.discussion}</p>
             </div>
           </div>
 
-          <div class="card reveal" style="--d:3;margin-bottom:12px;">
+          <div class="card reveal" style="--d:2;margin-bottom:10px;">
+            <div class="card-title"><span>2. สรุปผลการทดลองที่สำคัญ (A–E)</span><span class="badge">Key Results</span></div>
+            <div class="grid-3">
+              ${c.keyResults.map(kr => `
+                <div class="qa-card">
+                  <div class="qa-q">${kr.title}</div>
+                  <div class="qa-a" style="font-size:0.76rem;">${kr.body}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card reveal" style="--d:3;margin-bottom:10px;">
             <div class="card-title"><span>4. การประยุกต์ใช้ทางรังสีเทคนิค (Clinical Parameter Control)</span><span class="badge badge-green">ALARA</span></div>
             <div class="grid-4">
               ${c.clinicalApps.map(a => `
                 <div class="qa-card">
                   <div class="qa-q">${a.param}</div>
-                  <div class="qa-a">${a.role}</div>
+                  <div class="qa-a" style="font-size:0.76rem;">${a.role}</div>
                 </div>
               `).join('')}
             </div>
@@ -1623,7 +1705,7 @@
 
           <div class="card card-accent reveal" style="--d:4">
             <div class="card-title"><span>บทสรุปสำคัญของกลุ่ม</span><span class="badge">Take-Home Message</span></div>
-            <p style="margin:0;font-size:0.85rem;line-height:1.62;color:var(--text-primary)">${c.finalTakeaway}</p>
+            <p style="margin:0;font-size:0.81rem;line-height:1.55;color:var(--text-primary)">${c.finalTakeaway}</p>
           </div>
         `;
       }
